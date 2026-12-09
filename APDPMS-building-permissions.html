@@ -1,0 +1,2076 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APDPMS Guide — Complete Building Permission Workflow & Rules in Andhra Pradesh</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#FFF7ED',
+              100: '#FFEDD5',
+              200: '#FED7AA',
+              300: '#FDBA74',
+              400: '#FB923C',
+              500: '#F97316',
+              600: '#EA580C',
+              700: '#C2410C',
+              800: '#9A3412',
+              900: '#7C2D12',
+            },
+            canvas: '#FFFBF7'
+          },
+          boxShadow: {
+            'soft': '0 4px 20px -2px rgba(234, 88, 12, 0.06), 0 2px 8px -2px rgba(15, 23, 42, 0.04)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FFFBF7;
+      color: #0F172A;
+    }
+    .blueprint-grid {
+      background-image: 
+        linear-gradient(to right, rgba(234, 88, 12, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(234, 88, 12, 0.055) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    @keyframes pulseDash {
+      to {
+        stroke-dashoffset: -24;
+      }
+    }
+    .animate-flow-line {
+      stroke-dasharray: 6 6;
+      animation: pulseDash 1.2s linear infinite;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFF7ED;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #FDBA74;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #F97316;
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+      }
+      .blueprint-grid {
+        background-image: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brand-200 selection:text-brand-900">
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-orange-200/80 shadow-sm no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between py-3 gap-3">
+        <!-- Brand Identity -->
+        <div class="flex items-center justify-between">
+          <a href="#" class="flex items-center gap-3 group">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-brand-600 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4M9 9v.01M9 12v.01M9 15v.01M9 18v.01" />
+              </svg>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-display font-extrabold text-lg tracking-tight text-slate-900">APDPMS</span>
+                <span class="px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider bg-brand-100 text-brand-700 rounded-full border border-brand-200">Complete Guide</span>
+              </div>
+              <p class="text-xs text-slate-500 font-medium">Andhra Pradesh Building Permission Hierarchy</p>
+            </div>
+          </a>
+
+          <!-- Mobile Navigation Toggle -->
+          <button id="mobile-menu-btn" class="xl:hidden p-2 rounded-xl border border-orange-200 text-slate-700 hover:bg-brand-50" aria-label="Toggle Navigation">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Jump Links + Search Filter + Print -->
+        <div id="nav-links-wrapper" class="hidden xl:flex flex-col xl:flex-row xl:items-center gap-2.5">
+          <nav class="flex flex-wrap items-center gap-1 text-xs font-semibold text-slate-600">
+            <a href="#section-1" class="px-2.5 py-1.5 rounded-lg hover:bg-brand-50 hover:text-brand-600 transition">1. Why Mandatory</a>
+            <a href="#section-2" class="px-2.5 py-1.5 rounded-lg hover:bg-brand-50 hover:text-brand-600 transition">2. 7-Stage Flow</a>
+            <a href="#section-3" class="px-2.5 py-1.5 rounded-lg hover:bg-brand-50 hover:text-brand-600 transition">3. Scrutiny Hierarchy</a>
+            <a href="#section-4" class="px-2.5 py-1.5 rounded-lg hover:bg-brand-50 hover:text-brand-600 transition">4. Roles &amp; People</a>
+            <a href="#section-5" class="px-2.5 py-1.5 rounded-lg hover:bg-brand-50 hover:text-brand-600 transition">5. Non-Approval Outcomes</a>
+            <a href="#section-6" class="px-2.5 py-1.5 rounded-lg hover:bg-brand-50 hover:text-brand-600 transition">6. Classes &amp; PreDCR</a>
+            <a href="#section-7" class="px-2.5 py-1.5 rounded-lg bg-brand-50 text-brand-700 hover:bg-brand-100 transition border border-brand-200/80">7. Full Index</a>
+          </nav>
+
+          <div class="flex items-center gap-2">
+            <!-- Global Search / Filter Input -->
+            <div class="relative w-full sm:w-56">
+              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" />
+              </svg>
+              <input 
+                id="global-search" 
+                type="text" 
+                placeholder="Search stages, TPBO, shortfall..." 
+                class="w-full pl-9 pr-7 py-1.5 text-xs bg-orange-50/70 border border-orange-200 rounded-xl focus:outline-none focus:bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 transition"
+              />
+              <button id="clear-search" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-brand-600 text-xs font-bold" title="Clear search">✕</button>
+            </div>
+
+            <button onclick="window.print()" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition shrink-0 cursor-pointer" title="Print or Save PDF">
+              Print Guide
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Search Filter Status Banner -->
+  <div id="search-banner" class="hidden bg-brand-600 text-white py-2 px-4 text-center text-xs sm:text-sm font-medium sticky top-[65px] z-40 shadow no-print">
+    <span id="search-status-text">Showing matches</span>
+    <button id="reset-search-btn" class="ml-3 underline font-bold hover:text-brand-100 cursor-pointer">Reset Filter</button>
+  </div>
+
+  <!-- HERO & QUICK OVERVIEW SECTION -->
+  <section class="relative overflow-hidden blueprint-grid border-b border-orange-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-brand-200 shadow-sm text-xs font-bold text-brand-700">
+            <span class="w-2 h-2 rounded-full bg-brand-500"></span>
+            APDPMS &amp; G.O.Ms.No.119 • Andhra Pradesh Building Rules
+          </div>
+          <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">
+            Complete Guide to <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-brand-500">APDPMS Building Permissions</span> in Andhra Pradesh
+          </h1>
+          <p class="text-base text-slate-600 leading-relaxed">
+            A <strong>building permission</strong> (building permit or building plan approval) is the official legal authorization issued by a local government body—such as a Municipal Corporation (e.g., VMC, GVMC), Municipality, or Urban Development Authority (<strong>APCRDA / DTCP / UDA</strong>)—allowing a property owner to <strong>construct, alter, expand, or demolish</strong> a structure on a specific parcel of land.
+          </p>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            It certifies that proposed architectural drawings, structural design, and land use comply with Andhra Pradesh Building Rules (<strong>G.O.Ms.No.119 &amp; amendments</strong>), zoning laws, and safety norms enforced digitally through <strong>PreDCR</strong> on the APDPMS portal.
+          </p>
+
+          <!-- Mandatory Self-Use Home Banner -->
+          <div class="p-4 rounded-2xl bg-brand-50 border border-brand-200 flex items-start gap-3.5">
+            <div class="w-8 h-8 rounded-xl bg-brand-600 text-white font-display font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">!</div>
+            <div class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <strong class="text-slate-900">Mandatory Even for Self-Use Family Homes:</strong> Even if you own the plot outright and are building a house purely for your own family to live in, you must obtain a building permit before starting construction—and it must be compiled and submitted online through a registered <strong>Licensed Technical Personnel (LTP)</strong>.
+            </div>
+          </div>
+
+          <!-- Quick Jump Pills -->
+          <div class="flex flex-wrap items-center gap-2.5 pt-1 no-print">
+            <a href="#section-2" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-brand-600 to-brand-500 text-white font-semibold text-xs sm:text-sm shadow-sm hover:from-brand-700 hover:to-brand-600 transition">
+              7-Stage Walkthrough
+            </a>
+            <a href="#section-3" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-slate-800 border border-orange-200 font-semibold text-xs sm:text-sm hover:border-brand-400 hover:bg-brand-50/50 transition">
+              Scrutiny Hierarchy
+            </a>
+            <a href="#section-4" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-slate-800 border border-orange-200 font-semibold text-xs sm:text-sm hover:border-brand-400 hover:bg-brand-50/50 transition">
+              People &amp; Roles
+            </a>
+            <a href="#section-5" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-slate-800 border border-orange-200 font-semibold text-xs sm:text-sm hover:border-brand-400 hover:bg-brand-50/50 transition">
+              7 Non-Approval Outcomes
+            </a>
+          </div>
+        </div>
+
+        <!-- Hierarchical Architecture Snapshot Card -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-white rounded-2xl border border-orange-200/90 shadow-soft p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-orange-100 pb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Lifecycle Hierarchy at a Glance</span>
+              <span class="text-xs font-medium text-slate-400">G.O.Ms.No.119 • APDPMS</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-xl bg-brand-50/70 border border-brand-100">
+                <div class="text-xl font-display font-extrabold text-brand-600">7 Stages</div>
+                <div class="text-xs font-semibold text-slate-800 mt-0.5">Portal Pipeline</div>
+                <p class="text-[11px] text-slate-500 mt-1">Proposal &rarr; Application &rarr; Plans &rarr; NOC &rarr; Docs &rarr; Pay &rarr; Letter.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-orange-50/70 border border-orange-100">
+                <div class="text-xl font-display font-extrabold text-brand-600">0 to 5 Levels</div>
+                <div class="text-xs font-semibold text-slate-800 mt-0.5">Officer Scrutiny</div>
+                <p class="text-[11px] text-slate-500 mt-1">Auto-approval for &le;100 sq.m or TPBO &rarr; TPS/ACP &rarr; CP &rarr; Comm.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-orange-50/70 border border-orange-100">
+                <div class="text-xl font-display font-extrabold text-brand-600">15–21 Days</div>
+                <div class="text-xs font-semibold text-slate-800 mt-0.5">Standard SLA</div>
+                <p class="text-[11px] text-slate-500 mt-1">Statutory timeline (up to 30 working days with external NOCs).</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-orange-50/70 border border-orange-100">
+                <div class="text-xl font-display font-extrabold text-brand-600">7 Outcomes</div>
+                <div class="text-xs font-semibold text-slate-800 mt-0.5">Intermediate / Hold</div>
+                <p class="text-[11px] text-slate-500 mt-1">Shortfall, Demand Notice, NOC Hold, Site Hold, Rejection, Closed.</p>
+              </div>
+            </div>
+
+            <!-- Category A Instant Registration Callout -->
+            <div class="p-4 rounded-xl bg-gradient-to-br from-brand-600 to-brand-700 text-white space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-brand-100">Category A • Fast-Track Path</span>
+                <span class="px-2 py-0.5 rounded bg-white text-brand-700 font-display font-extrabold text-xs">₹1 – ₹10 Fee</span>
+              </div>
+              <div class="font-display font-bold text-base">Instant Registration / Self-Certification</div>
+              <p class="text-xs text-brand-50 leading-relaxed">
+                For small residential plots up to <strong>100 sq. meters (~120 sq. yards)</strong> with height up to <strong>7 meters (Ground + 1 Floor)</strong> in an approved layout, APDPMS grants immediate auto-approval upon nominal fee payment (0 pre-approval officer levels, subject to random post-verification).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
+
+    <!-- SECTION 1: Why Building Permissions Are Mandatory (6 Core Purposes) -->
+    <section id="section-1" class="scroll-mt-24 space-y-6 searchable-section" data-keywords="why building permissions mandatory structural fire safety legal ownership anti-demolition utility connections apspdcl apepdcl occupancy certificate financial resale value home loans clean title urban infrastructure zoning light ventilation setbacks">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-orange-200 pb-4">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-md bg-brand-100 text-brand-700 text-xs font-bold uppercase tracking-wider mb-1.5">Section 01</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">Why Building Permissions Are Mandatory</h2>
+        </div>
+        <p class="text-sm text-slate-500 font-medium">6 Core Legal, Financial, Civic &amp; Safety Purposes</p>
+      </div>
+
+      <p class="text-sm sm:text-base text-slate-600 max-w-4xl">
+        Beyond satisfying statutory municipal requirements, obtaining a sanctioned building plan under APDPMS protects the property owner, building occupants, and surrounding civic infrastructure across six foundational areas:
+      </p>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- 1.1 Structural & Fire Safety -->
+        <article class="bg-white rounded-2xl border border-orange-200/90 p-6 shadow-soft hover:border-brand-400 transition searchable-card">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-2.5 py-1 rounded-lg bg-brand-50 text-brand-700 font-display font-bold text-xs border border-brand-200">1.1 Safety &amp; Welfare</span>
+            <span class="text-xs font-bold text-slate-400">01 / 06</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-slate-900 mb-3">Structural &amp; Fire Safety</h3>
+          <ul class="space-y-2.5 text-sm text-slate-600">
+            <li class="p-3 rounded-xl bg-orange-50/50 border border-orange-100">
+              <strong class="text-slate-900 block mb-0.5">Preventing Structural Failures:</strong>
+              Verifies that foundation depth, soil bearing capacity, and load-bearing design are engineered safely (mandatory Structural Stability Certificate for multi-storied buildings).
+            </li>
+            <li class="p-3 rounded-xl bg-orange-50/50 border border-orange-100">
+              <strong class="text-slate-900 block mb-0.5">Fire &amp; Emergency Evacuation:</strong>
+              Enforces proper staircase widths, fire exits, natural ventilation, and fire-fighting systems for safe occupant evacuation.
+            </li>
+          </ul>
+        </article>
+
+        <!-- 1.2 Legal Ownership & Anti-Demolition -->
+        <article class="bg-white rounded-2xl border border-orange-200/90 p-6 shadow-soft hover:border-brand-400 transition searchable-card">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-2.5 py-1 rounded-lg bg-brand-50 text-brand-700 font-display font-bold text-xs border border-brand-200">1.2 Legal Protection</span>
+            <span class="text-xs font-bold text-slate-400">02 / 06</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-slate-900 mb-3">Legal Ownership &amp; Anti-Demolition</h3>
+          <ul class="space-y-2.5 text-sm text-slate-600">
+            <li class="p-3 rounded-xl bg-orange-50/50 border border-orange-100">
+              <strong class="text-slate-900 block mb-0.5">Proof of Authorized Construction:</strong>
+              Confirms the structure is legally sanctioned and does not encroach on government land, master-plan roads, or water bodies (nalas/canals).
+            </li>
+            <li class="p-3 rounded-xl bg-orange-50/50 border border-orange-100">
+              <strong class="text-slate-900 block mb-0.5">Protection from Fines &amp; Demolition:</strong>
+              Unpermitted construction or major deviations face stop-work notices, heavy compounding/penal charges, or demolition orders.
+            </li>
+          </ul>
+        </article>
+
+        <!-- 1.3 Permanent Utility Connections -->
+        <article class="bg-white rounded-2xl border border-orange-200/90 p-6 shadow-soft hover:border-brand-400 transition searchable-card">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-2.5 py-1 rounded-lg bg-brand-50 text-brand-700 font-display font-bold text-xs border border-brand-200">1.3 Essential Utilities</span>
+            <span class="text-xs font-bold text-slate-400">03 / 06</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-slate-900 mb-3">Permanent Utility Connections</h3>
+          <ul class="space-y-2.5 text-sm text-slate-600">
+            <li class="p-3 rounded-xl bg-orange-50/50 border border-orange-100">
+              <strong class="text-slate-900 block mb-0.5">Electricity &amp; Municipal Water:</strong>
+              DISCOMs (<strong>APSPDCL / APEPDCL</strong>) and municipal water supply boards require a valid Building Permit and later an <strong>Occupancy Certificate (OC)</strong>.
+            </li>
+            <li class="p-3 rounded-xl bg-orange-50/50 border border-orange-100">
+              <strong class="text-slate-900 block mb-0.5">Avoid High Temporary Tariffs:</strong>
+              Without sanctioned permits, owners cannot obtain permanent domestic connections or remain stuck on expensive temporary power tariffs.
+            </li>
+          </ul>
+        </article>
+
+        <!-- 1.4 Financial & Resale Value -->
+        <article class="bg-white rounded-2xl border border-orange-200/90 p-6 shadow-soft hover:border-brand-400 transition searchable-card">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-2.5 py-1 rounded-lg bg-brand-50 text-brand-700 font-display font-bold text-xs border border-brand-200">1.4 Loans &amp; Resale</span>
+            <span class="text-xs font-bold text-slate-400">04 / 06</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-slate-900 mb-3">Financial &amp; Resale Value</h3>
+          <ul class="space-y-2.5 text-sm text-slate-600">
+            <li class="p-3 rounded-xl bg-orange-50/50 border border-orange-100">
+              <strong class="text-slate-900 block mb-0.5">Securing Bank Loans &amp; Mortgages:</strong>
+              Banks and housing finance institutions require a sanctioned building plan before releasing construction loans, home loans, or loans against property.
+            </li>
+            <li class="p-3 rounded-xl bg-orange-50/50 border border-orange-100">
+              <strong class="text-slate-900 block mb-0.5">Clean Title &amp; Market Value:</strong>
+              Prospective buyers verify sanctioned plans during legal due diligence; unapproved buildings suffer steep resale discounts.
+            </li>
+          </ul>
+        </article>
+
+        <!-- 1.5 Planned Urban Infrastructure & Zoning -->
+        <article class="bg-white rounded-2xl border border-orange-200/90 p-6 shadow-soft hover:border-brand-400 transition searchable-card">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-2.5 py-1 rounded-lg bg-brand-50 text-brand-700 font-display font-bold text-xs border border-brand-200">1.5 Civic Planning</span>
+            <span class="text-xs font-bold text-slate-400">05 / 06</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-slate-900 mb-3">Planned Urban Infrastructure &amp; Zoning</h3>
+          <ul class="space-y-2.5 text-sm text-slate-600">
+            <li class="p-3 rounded-xl bg-orange-50/50 border border-orange-100">
+              <strong class="text-slate-900 block mb-0.5">Preventing Infrastructure Overload:</strong>
+              Urban Local Bodies regulate building density so water supply, sewage lines, storm drainage, and roads can sustain neighborhood growth.
+            </li>
+            <li class="p-3 rounded-xl bg-orange-50/50 border border-orange-100">
+              <strong class="text-slate-900 block mb-0.5">Master Plan Zoning Harmony:</strong>
+              Separates land uses to prevent noisy or hazardous industrial/commercial activities from encroaching into residential neighborhoods.
+            </li>
+          </ul>
+        </article>
+
+        <!-- 1.6 Light, Ventilation & Mandatory Setbacks -->
+        <article class="bg-white rounded-2xl border border-orange-200/90 p-6 shadow-soft hover:border-brand-400 transition searchable-card">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-2.5 py-1 rounded-lg bg-brand-50 text-brand-700 font-display font-bold text-xs border border-brand-200">1.6 Setbacks &amp; Access</span>
+            <span class="text-xs font-bold text-slate-400">06 / 06</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-slate-900 mb-3">Light, Ventilation &amp; Mandatory Setbacks</h3>
+          <ul class="space-y-2.5 text-sm text-slate-600">
+            <li class="p-3 rounded-xl bg-orange-50/50 border border-orange-100">
+              <strong class="text-slate-900 block mb-0.5">Neighbor Sunlight &amp; Airflow:</strong>
+              Enforces front, rear, and side open spaces (setbacks) so neighboring houses retain natural daylight and cross-ventilation.
+            </li>
+            <li class="p-3 rounded-xl bg-orange-50/50 border border-orange-100">
+              <strong class="text-slate-900 block mb-0.5">Emergency Vehicle Access:</strong>
+              Maintains unobstructed road and site clearances for fire tenders and ambulances.
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Complete 7-Stage APDPMS Application Walkthrough -->
+    <section id="section-2" class="scroll-mt-24 space-y-6 searchable-section" data-keywords="7 stages apdpms application walkthrough stage 1 proposal gis coordinates digipin edc project team stage 2 application owner kyc survey tslr lp lrs stage 3 plans predcr dwg stage 4 mortgage 10% noc fire aai irrigation revenue stage 5 documents sale deed link ec vlt property tax affidavit stability stage 6 review pay fees stage 7 letter commencement notice occupancy certificate">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-orange-200 pb-4">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-md bg-brand-100 text-brand-700 text-xs font-bold uppercase tracking-wider mb-1.5">Section 02</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">Complete 7-Stage APDPMS Application Walkthrough</h2>
+        </div>
+        <p class="text-sm text-slate-500 font-medium">Top Navigation Bar Stages from Draft to Final Sanction</p>
+      </div>
+
+      <p class="text-sm sm:text-base text-slate-600 max-w-4xl">
+        Every building permission file on APDPMS progresses sequentially across <strong>7 top-level portal stages</strong>. Stages 1 through 6 are compiled in <strong>Draft</strong> status by your Licensed Technical Personnel (LTP); Stage 7 unlocks once municipal scrutiny and fee payments are complete.
+      </p>
+
+      <!-- Stage Selector Navigation Pills -->
+      <div class="bg-white rounded-2xl border border-orange-200 p-5 sm:p-6 shadow-soft space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-orange-100 pb-4 no-print">
+          <div class="flex flex-wrap gap-2" id="stage-filter-tabs">
+            <button type="button" data-stage-filter="all" class="stage-tab px-3.5 py-1.5 rounded-xl text-xs font-bold bg-brand-600 text-white shadow-sm transition cursor-pointer">All 7 Stages</button>
+            <button type="button" data-stage-filter="1" class="stage-tab px-3 py-1.5 rounded-xl text-xs font-bold bg-orange-50 text-slate-700 hover:bg-brand-100 border border-orange-200 transition cursor-pointer">1. Proposal</button>
+            <button type="button" data-stage-filter="2" class="stage-tab px-3 py-1.5 rounded-xl text-xs font-bold bg-orange-50 text-slate-700 hover:bg-brand-100 border border-orange-200 transition cursor-pointer">2. Application</button>
+            <button type="button" data-stage-filter="3" class="stage-tab px-3 py-1.5 rounded-xl text-xs font-bold bg-orange-50 text-slate-700 hover:bg-brand-100 border border-orange-200 transition cursor-pointer">3. Plans</button>
+            <button type="button" data-stage-filter="4" class="stage-tab px-3 py-1.5 rounded-xl text-xs font-bold bg-orange-50 text-slate-700 hover:bg-brand-100 border border-orange-200 transition cursor-pointer">4. Mortgage &amp; NOC</button>
+            <button type="button" data-stage-filter="5" class="stage-tab px-3 py-1.5 rounded-xl text-xs font-bold bg-orange-50 text-slate-700 hover:bg-brand-100 border border-orange-200 transition cursor-pointer">5. Documents</button>
+            <button type="button" data-stage-filter="6" class="stage-tab px-3 py-1.5 rounded-xl text-xs font-bold bg-orange-50 text-slate-700 hover:bg-brand-100 border border-orange-200 transition cursor-pointer">6. Review &amp; Pay</button>
+            <button type="button" data-stage-filter="7" class="stage-tab px-3 py-1.5 rounded-xl text-xs font-bold bg-orange-50 text-slate-700 hover:bg-brand-100 border border-orange-200 transition cursor-pointer">7. Letter</button>
+          </div>
+          <span class="text-xs font-semibold text-slate-500">Phase 1: LTP &amp; Applicant Submission</span>
+        </div>
+
+        <div class="space-y-5" id="stages-list">
+          <!-- STAGE 1: PROPOSAL -->
+          <article class="stage-card rounded-2xl border border-orange-200 bg-orange-50/30 p-5 sm:p-6 space-y-4 searchable-card" data-stage="1">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-orange-200/70 pb-3">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-xl bg-brand-600 text-white font-display font-extrabold text-sm flex items-center justify-center shrink-0">1</span>
+                <div>
+                  <h3 class="font-display font-bold text-lg sm:text-xl text-slate-900">Stage 1: Proposal (5 Sub-Steps)</h3>
+                  <p class="text-xs text-slate-500">Establishes project jurisdiction, GIS parcel coordinates, infrastructure availability, and licensed team.</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-white border border-orange-200 text-xs font-bold text-brand-700 self-start sm:self-center">Sub-steps 1 to 5</span>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+              <div class="p-3.5 rounded-xl bg-white border border-orange-100">
+                <span class="font-bold text-brand-700 block mb-1">1.1 Proposal Details</span>
+                <p class="text-slate-600 leading-relaxed">Defines Urban Local Body (Municipal Corporation / Municipality / UDA), Group Type (New), Case Type (Building Permission), Nature of Land (Private/Govt), and Nature of Permission (General).</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white border border-orange-100">
+                <span class="font-bold text-brand-700 block mb-1">1.2 Select Land Parcel</span>
+                <p class="text-slate-600 leading-relaxed">Maps the plot via <strong>GIS coordinates</strong>, <strong>DIGIPIN</strong>, administrative hierarchy (District &rarr; Mandal &rarr; Village &rarr; Locality), Ward Secretariat, and street address.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white border border-orange-100">
+                <span class="font-bold text-brand-700 block mb-1">1.3 EDC Details</span>
+                <p class="text-slate-600 leading-relaxed">Captures <strong>External Development Details</strong>—availability of municipal water supply, underground drainage, road connectivity, and electricity—to compute charges.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white border border-orange-100">
+                <span class="font-bold text-brand-700 block mb-1">1.4 Project Team</span>
+                <p class="text-slate-600 leading-relaxed">Links the registered <strong>Architect</strong>, <strong>Structural Engineer</strong>, and <strong>Builder/Developer</strong> alongside the primary filing <strong>Surveyor / LTP</strong>.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white border border-orange-100">
+                <span class="font-bold text-brand-700 block mb-1">1.5 Project Summary</span>
+                <p class="text-slate-600 leading-relaxed">Displays a consolidated summary of all Proposal inputs for verification before locking Stage 1 and unlocking Stage 2.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- STAGE 2 & STAGE 3 -->
+          <div class="grid md:grid-cols-2 gap-5">
+            <!-- STAGE 2: APPLICATION -->
+            <article class="stage-card rounded-2xl border border-orange-200 bg-orange-50/30 p-5 sm:p-6 space-y-3.5 searchable-card" data-stage="2">
+              <div class="flex items-center gap-3 border-b border-orange-200/70 pb-3">
+                <span class="w-8 h-8 rounded-xl bg-brand-600 text-white font-display font-extrabold text-sm flex items-center justify-center shrink-0">2</span>
+                <div>
+                  <h3 class="font-display font-bold text-lg text-slate-900">Stage 2: Application</h3>
+                  <p class="text-xs text-slate-500">Legal ownership, revenue particulars &amp; building specs.</p>
+                </div>
+              </div>
+              <ul class="space-y-2 text-xs sm:text-sm text-slate-700">
+                <li class="p-3 rounded-xl bg-white border border-orange-100">
+                  <strong class="text-slate-900">Applicant / Owner Details:</strong> Owner names, contact details, Aadhaar/PAN details, and ownership type (individual, joint, or firm).
+                </li>
+                <li class="p-3 rounded-xl bg-white border border-orange-100">
+                  <strong class="text-slate-900">Plot &amp; Revenue Particulars:</strong> Survey numbers, TSLR/Door numbers, layout approval number (<strong>LP No.</strong>) or <strong>LRS</strong> proceedings number, plot area (document vs. physical measurement), and abutting road width.
+                </li>
+                <li class="p-3 rounded-xl bg-white border border-orange-100">
+                  <strong class="text-slate-900">Proposed Building Parameters:</strong> Occupancy type (Residential, Commercial, Mixed-Use), floor count (stilt, ground, upper floors), total built-up area, and proposed building height.
+                </li>
+              </ul>
+            </article>
+
+            <!-- STAGE 3: PLANS -->
+            <article class="stage-card rounded-2xl border border-orange-200 bg-orange-50/30 p-5 sm:p-6 space-y-3.5 searchable-card" data-stage="3">
+              <div class="flex items-center gap-3 border-b border-orange-200/70 pb-3">
+                <span class="w-8 h-8 rounded-xl bg-brand-600 text-white font-display font-extrabold text-sm flex items-center justify-center shrink-0">3</span>
+                <div>
+                  <h3 class="font-display font-bold text-lg text-slate-900">Stage 3: Plans (Automated PreDCR)</h3>
+                  <p class="text-xs text-slate-500">Automated technical CAD rule verification.</p>
+                </div>
+              </div>
+              <ul class="space-y-2 text-xs sm:text-sm text-slate-700">
+                <li class="p-3 rounded-xl bg-white border border-orange-100">
+                  <strong class="text-slate-900">Upload PreDCR CAD Drawing (.dwg):</strong> Upload architectural drawings formatted with strict PreDCR layers and color codes (site plan, floor plans, elevations, sections, and parking layout).
+                </li>
+                <li class="p-3 rounded-xl bg-white border border-orange-100">
+                  <strong class="text-slate-900">Automated PreDCR Scrutiny:</strong> Reads the CAD file and verifies front/rear/side setbacks, permissible height, road width compliance, ground coverage, and parking ratios against AP Building Rules.
+                </li>
+                <li class="p-3 rounded-xl bg-white border border-orange-100">
+                  <strong class="text-slate-900">Scrutiny Compliance Report:</strong> Generates an instant pass/fail report. If any layer or setback fails, the LTP fixes the <code class="bg-orange-100 px-1 rounded text-brand-800">.dwg</code> file and re-uploads until it passes.
+                </li>
+              </ul>
+            </article>
+          </div>
+
+          <!-- STAGE 4: MORTGAGE & NOC -->
+          <article class="stage-card rounded-2xl border border-orange-200 bg-orange-50/30 p-5 sm:p-6 space-y-3.5 searchable-card" data-stage="4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-orange-200/70 pb-3">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-xl bg-brand-600 text-white font-display font-extrabold text-sm flex items-center justify-center shrink-0">4</span>
+                <div>
+                  <h3 class="font-display font-bold text-lg text-slate-900">Stage 4: Mortgage &amp; NOC</h3>
+                  <p class="text-xs text-slate-500">Applies conditionally based on building height, plot size, and proximity to protected zones.</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-white border border-orange-200 text-xs font-bold text-slate-700 self-start sm:self-center">Statutory Security &amp; External Clearances</span>
+            </div>
+            <div class="grid md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700">
+              <div class="p-4 rounded-xl bg-white border border-orange-100">
+                <strong class="text-slate-900 block mb-1">10% Built-Up Area Mortgage Details</strong>
+                For eligible buildings (typically <strong>above 10m height</strong> or non-exempt categories), <strong>10% of the built-up area</strong> must be mortgaged to the Urban Local Body via a registered Mortgage Deed as security until construction completes in compliance with the sanctioned plan.
+              </div>
+              <div class="p-4 rounded-xl bg-white border border-orange-100">
+                <strong class="text-slate-900 block mb-1">Parallel External NOC Routing</strong>
+                Automatically triggers digital NOC requests to external agencies if applicable—such as <strong>Fire &amp; Emergency Services</strong> (buildings 18m+), <strong>Airport Authority of India (AAI)</strong> (flight funnel height clearance), <strong>Irrigation / Revenue</strong> (near canals/water bodies), or <strong>Electricity / Railways</strong>.
+              </div>
+            </div>
+          </article>
+
+          <!-- STAGE 5: DOCUMENTS (INTERACTIVE 11-ITEM CHECKLIST) -->
+          <article class="stage-card rounded-2xl border-2 border-brand-300 bg-white p-5 sm:p-6 space-y-5 shadow-sm searchable-card" data-stage="5">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-orange-100 pb-4">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-xl bg-brand-600 text-white font-display font-extrabold text-sm flex items-center justify-center shrink-0">5</span>
+                <div>
+                  <h3 class="font-display font-bold text-lg text-slate-900">Stage 5: Documents (Digitized PDF Checklist)</h3>
+                  <p class="text-xs text-slate-500">Interactive 11-item readiness tracker across Ownership, Land/Layout, Identity, and LTP Technical records.</p>
+                </div>
+              </div>
+
+              <!-- Document Progress Tracker -->
+              <div class="flex items-center gap-3 shrink-0 no-print">
+                <div class="text-right">
+                  <div class="text-xs font-bold text-slate-800"><span id="doc-checked-count">0</span> of 11 Ready</div>
+                  <div class="text-[11px] text-slate-500">Click items to check off</div>
+                </div>
+                <div class="w-24 h-2.5 bg-orange-100 rounded-full overflow-hidden">
+                  <div id="doc-progress-bar" class="h-full bg-gradient-to-r from-brand-500 to-brand-600 transition-all duration-300" style="width: 0%"></div>
+                </div>
+                <button type="button" id="reset-docs-btn" class="text-xs font-semibold text-brand-600 hover:text-brand-800 underline cursor-pointer">Reset</button>
+              </div>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div class="flex flex-wrap items-center gap-2 no-print" id="doc-filter-tabs">
+              <button type="button" data-doc-cat="all" class="doc-tab px-3.5 py-1.5 rounded-xl text-xs font-bold bg-brand-600 text-white shadow-sm transition cursor-pointer">All Documents (11)</button>
+              <button type="button" data-doc-cat="ownership" class="doc-tab px-3.5 py-1.5 rounded-xl text-xs font-bold bg-orange-50 text-slate-700 hover:bg-brand-100 border border-orange-200 transition cursor-pointer">5.1 Ownership &amp; Title (3)</button>
+              <button type="button" data-doc-cat="land" class="doc-tab px-3.5 py-1.5 rounded-xl text-xs font-bold bg-orange-50 text-slate-700 hover:bg-brand-100 border border-orange-200 transition cursor-pointer">5.2 Land &amp; Layout (3)</button>
+              <button type="button" data-doc-cat="identity" class="doc-tab px-3.5 py-1.5 rounded-xl text-xs font-bold bg-orange-50 text-slate-700 hover:bg-brand-100 border border-orange-200 transition cursor-pointer">5.3 Identity &amp; Legal (2)</button>
+              <button type="button" data-doc-cat="technical" class="doc-tab px-3.5 py-1.5 rounded-xl text-xs font-bold bg-orange-50 text-slate-700 hover:bg-brand-100 border border-orange-200 transition cursor-pointer">5.4 LTP Technical &amp; NOCs (3)</button>
+            </div>
+
+            <!-- 4 Document Groups Grid -->
+            <div id="documents-container" class="grid md:grid-cols-2 gap-4">
+              <!-- 5.1 Ownership & Title Proof -->
+              <div class="doc-category-group rounded-2xl border border-orange-200/80 bg-orange-50/30 p-4 space-y-2.5" data-group="ownership">
+                <div class="flex items-center justify-between border-b border-orange-200/70 pb-2">
+                  <h4 class="font-display font-bold text-sm text-slate-900">5.1 Ownership &amp; Title Proof</h4>
+                  <span class="px-2 py-0.5 rounded bg-slate-800 text-white text-[10px] font-bold uppercase">Owner PDFs</span>
+                </div>
+                <label class="doc-item flex items-start gap-3 p-3 rounded-xl bg-white border border-orange-100 hover:border-brand-300 cursor-pointer transition">
+                  <input type="checkbox" class="doc-checkbox mt-1 w-4 h-4 accent-brand-600 rounded cursor-pointer">
+                  <div class="text-xs">
+                    <div class="font-bold text-slate-900">Registered Sale Deed / Gift Deed / Partition Deed</div>
+                    <p class="text-slate-600 mt-0.5">Legal proof that the plot is registered in the applicant's name.</p>
+                  </div>
+                </label>
+                <label class="doc-item flex items-start gap-3 p-3 rounded-xl bg-white border border-orange-100 hover:border-brand-300 cursor-pointer transition">
+                  <input type="checkbox" class="doc-checkbox mt-1 w-4 h-4 accent-brand-600 rounded cursor-pointer">
+                  <div class="text-xs">
+                    <div class="font-bold text-slate-900">Link Documents</div>
+                    <p class="text-slate-600 mt-0.5">Prior registered deeds establishing the complete chain of title ownership.</p>
+                  </div>
+                </label>
+                <label class="doc-item flex items-start gap-3 p-3 rounded-xl bg-white border border-orange-100 hover:border-brand-300 cursor-pointer transition">
+                  <input type="checkbox" class="doc-checkbox mt-1 w-4 h-4 accent-brand-600 rounded cursor-pointer">
+                  <div class="text-xs">
+                    <div class="font-bold text-slate-900">Latest Encumbrance Certificate (EC)</div>
+                    <p class="text-slate-600 mt-0.5">Covers the last <strong>13–30 years</strong> confirming zero pending mortgages, attachments, or disputes.</p>
+                  </div>
+                </label>
+              </div>
+
+              <!-- 5.2 Land & Layout Records -->
+              <div class="doc-category-group rounded-2xl border border-orange-200/80 bg-orange-50/30 p-4 space-y-2.5" data-group="land">
+                <div class="flex items-center justify-between border-b border-orange-200/70 pb-2">
+                  <h4 class="font-display font-bold text-sm text-slate-900">5.2 Land &amp; Layout Records</h4>
+                  <span class="px-2 py-0.5 rounded bg-slate-800 text-white text-[10px] font-bold uppercase">Owner PDFs</span>
+                </div>
+                <label class="doc-item flex items-start gap-3 p-3 rounded-xl bg-white border border-orange-100 hover:border-brand-300 cursor-pointer transition">
+                  <input type="checkbox" class="doc-checkbox mt-1 w-4 h-4 accent-brand-600 rounded cursor-pointer">
+                  <div class="text-xs">
+                    <div class="font-bold text-slate-900">Layout Approval Copy (LP Number) or LRS Proceedings</div>
+                    <p class="text-slate-600 mt-0.5">Proof that the plot belongs to a sanctioned layout or is regularized under LRS.</p>
+                  </div>
+                </label>
+                <label class="doc-item flex items-start gap-3 p-3 rounded-xl bg-white border border-orange-100 hover:border-brand-300 cursor-pointer transition">
+                  <input type="checkbox" class="doc-checkbox mt-1 w-4 h-4 accent-brand-600 rounded cursor-pointer">
+                  <div class="text-xs">
+                    <div class="font-bold text-slate-900">Revenue / Municipal Land Extract</div>
+                    <p class="text-slate-600 mt-0.5">Town Survey Land Register (<strong>TSLR</strong>), <strong>Adangal / Pahani</strong>, or <strong>Patta</strong> copy.</p>
+                  </div>
+                </label>
+                <label class="doc-item flex items-start gap-3 p-3 rounded-xl bg-white border border-orange-100 hover:border-brand-300 cursor-pointer transition">
+                  <input type="checkbox" class="doc-checkbox mt-1 w-4 h-4 accent-brand-600 rounded cursor-pointer">
+                  <div class="text-xs">
+                    <div class="font-bold text-slate-900">Latest Tax Receipt (VLT or Property Tax)</div>
+                    <p class="text-slate-600 mt-0.5"><strong>Vacant Land Tax (VLT)</strong> receipt for an open plot, or current <strong>Property Tax</strong> receipt for reconstruction.</p>
+                  </div>
+                </label>
+              </div>
+
+              <!-- 5.3 Identity & Legal Declarations -->
+              <div class="doc-category-group rounded-2xl border border-orange-200/80 bg-orange-50/30 p-4 space-y-2.5" data-group="identity">
+                <div class="flex items-center justify-between border-b border-orange-200/70 pb-2">
+                  <h4 class="font-display font-bold text-sm text-slate-900">5.3 Identity &amp; Legal Declarations</h4>
+                  <span class="px-2 py-0.5 rounded bg-slate-800 text-white text-[10px] font-bold uppercase">Owner PDFs</span>
+                </div>
+                <label class="doc-item flex items-start gap-3 p-3 rounded-xl bg-white border border-orange-100 hover:border-brand-300 cursor-pointer transition">
+                  <input type="checkbox" class="doc-checkbox mt-1 w-4 h-4 accent-brand-600 rounded cursor-pointer">
+                  <div class="text-xs">
+                    <div class="font-bold text-slate-900">Owner ID &amp; Address Proof</div>
+                    <p class="text-slate-600 mt-0.5"><strong>Aadhaar card</strong>, <strong>PAN card</strong>, and passport-size photograph of all owners.</p>
+                  </div>
+                </label>
+                <label class="doc-item flex items-start gap-3 p-3 rounded-xl bg-white border border-orange-100 hover:border-brand-300 cursor-pointer transition">
+                  <input type="checkbox" class="doc-checkbox mt-1 w-4 h-4 accent-brand-600 rounded cursor-pointer">
+                  <div class="text-xs">
+                    <div class="font-bold text-slate-900">Notarized Owner &amp; LTP Affidavits / Undertakings</div>
+                    <p class="text-slate-600 mt-0.5">Executed on stamp paper (₹20 / ₹50) confirming title authenticity and strict adherence to the sanctioned plan.</p>
+                  </div>
+                </label>
+              </div>
+
+              <!-- 5.4 Technical Drawings & Certificates -->
+              <div class="doc-category-group rounded-2xl border border-brand-200 bg-brand-50/40 p-4 space-y-2.5" data-group="technical">
+                <div class="flex items-center justify-between border-b border-brand-200 pb-2">
+                  <h4 class="font-display font-bold text-sm text-slate-900">5.4 Technical Drawings &amp; Certificates</h4>
+                  <span class="px-2 py-0.5 rounded bg-brand-600 text-white text-[10px] font-bold uppercase">Prepared by LTP</span>
+                </div>
+                <label class="doc-item flex items-start gap-3 p-3 rounded-xl bg-white border border-brand-100 hover:border-brand-400 cursor-pointer transition">
+                  <input type="checkbox" class="doc-checkbox mt-1 w-4 h-4 accent-brand-600 rounded cursor-pointer">
+                  <div class="text-xs">
+                    <div class="font-bold text-slate-900">PreDCR Architectural Drawing (.dwg)</div>
+                    <p class="text-slate-600 mt-0.5">Layered AutoCAD file covering site plan, floor plans, elevations, sections, and parking.</p>
+                  </div>
+                </label>
+                <label class="doc-item flex items-start gap-3 p-3 rounded-xl bg-white border border-brand-100 hover:border-brand-400 cursor-pointer transition">
+                  <input type="checkbox" class="doc-checkbox mt-1 w-4 h-4 accent-brand-600 rounded cursor-pointer">
+                  <div class="text-xs">
+                    <div class="font-bold text-slate-900">Structural Stability Certificate</div>
+                    <p class="text-slate-600 mt-0.5">Signed by the registered Structural Engineer (mandatory for G+2 and multi-storied buildings).</p>
+                  </div>
+                </label>
+                <label class="doc-item flex items-start gap-3 p-3 rounded-xl bg-white border border-brand-100 hover:border-brand-400 cursor-pointer transition">
+                  <input type="checkbox" class="doc-checkbox mt-1 w-4 h-4 accent-brand-600 rounded cursor-pointer">
+                  <div class="text-xs">
+                    <div class="font-bold text-slate-900">External Department NOCs (If Applicable)</div>
+                    <p class="text-slate-600 mt-0.5">Fire Services (18m+), Airport Authority (AAI), Irrigation/Revenue (canal/nala), or Railways/HT line clearances.</p>
+                  </div>
+                </label>
+              </div>
+            </div>
+          </article>
+
+          <!-- STAGE 6 & STAGE 7 -->
+          <div class="grid md:grid-cols-2 gap-5">
+            <!-- STAGE 6: REVIEW & PAY -->
+            <article class="stage-card rounded-2xl border border-orange-200 bg-orange-50/30 p-5 sm:p-6 space-y-3.5 searchable-card" data-stage="6">
+              <div class="flex items-center gap-3 border-b border-orange-200/70 pb-3">
+                <span class="w-8 h-8 rounded-xl bg-brand-600 text-white font-display font-extrabold text-sm flex items-center justify-center shrink-0">6</span>
+                <div>
+                  <h3 class="font-display font-bold text-lg text-slate-900">Stage 6: Review &amp; Pay</h3>
+                  <p class="text-xs text-slate-500">Finalizes draft data, pays initial scrutiny fees &amp; submits file.</p>
+                </div>
+              </div>
+              <ul class="space-y-2 text-xs sm:text-sm text-slate-700">
+                <li class="p-3 rounded-xl bg-white border border-orange-100">
+                  <strong class="text-slate-900">Full Application Preview:</strong> Review all entered fields, PreDCR compliance results, and uploaded PDFs before locking the application.
+                </li>
+                <li class="p-3 rounded-xl bg-white border border-orange-100">
+                  <strong class="text-slate-900">Automated Fee Demand:</strong> Computes Building Permit Fees, Development Charges, Betterment/Impact Fees, Labour Cess, and Green/Rainwater Harvesting deposits.
+                </li>
+                <li class="p-3 rounded-xl bg-white border border-orange-100">
+                  <strong class="text-slate-900">Online Payment &amp; Queue Entry:</strong> Pay via net banking, card, or UPI. Status moves from <strong>Draft</strong> to <strong>Submitted</strong> and routes to Town Planning officials.
+                </li>
+              </ul>
+            </article>
+
+            <!-- STAGE 7: LETTER -->
+            <article class="stage-card rounded-2xl border border-emerald-300 bg-emerald-50/40 p-5 sm:p-6 space-y-3.5 searchable-card" data-stage="7">
+              <div class="flex items-center gap-3 border-b border-emerald-200 pb-3">
+                <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white font-display font-extrabold text-sm flex items-center justify-center shrink-0">7</span>
+                <div>
+                  <h3 class="font-display font-bold text-lg text-slate-900">Stage 7: Letter &amp; Post-Permit</h3>
+                  <p class="text-xs text-emerald-800">Unlocks once officer scrutiny and balance fee payments pass.</p>
+                </div>
+              </div>
+              <ul class="space-y-2 text-xs sm:text-sm text-slate-700">
+                <li class="p-3 rounded-xl bg-white border border-emerald-200">
+                  <strong class="text-slate-900">Download Sanctioned Proceedings:</strong> Download the digitally signed <strong>Building Permit Order</strong> and <strong>Sanctioned Building Plan</strong> (embedded with QR verification codes).
+                </li>
+                <li class="p-3 rounded-xl bg-white border border-emerald-200">
+                  <strong class="text-slate-900">Commencement &amp; Site Display:</strong> Before starting construction, LTP submits a <strong>Commencement Notice</strong> on APDPMS and displays permit details at the construction site.
+                </li>
+                <li class="p-3 rounded-xl bg-white border border-emerald-200">
+                  <strong class="text-slate-900">Mortgage Release &amp; Occupancy Certificate (OC):</strong> Upon completing construction per sanctioned plan, apply on APDPMS for 10% Mortgage Release and the final <strong>Occupancy Certificate (OC)</strong>.
+                </li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Interactive Flowchart & Post-Submission Scrutiny Hierarchy -->
+    <section id="section-3" class="scroll-mt-24 space-y-6 searchable-section" data-keywords="post-submission scrutiny hierarchy flowchart category a instant registration 0 officer levels category b standard non-high-rise 3 to 4 officer levels category c high-rise 18m 4 to 5 officer levels tpbo physical site inspection tps acp technical zoning city planner municipal commissioner timeline 15 to 21 working days 30 days commencement notice occupancy certificate">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-orange-200 pb-4">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-md bg-brand-100 text-brand-700 text-xs font-bold uppercase tracking-wider mb-1.5">Section 03</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">End-to-End Flowchart &amp; Post-Submission Scrutiny Hierarchy</h2>
+        </div>
+        <p class="text-sm text-slate-500 font-medium">3 Phases, Building Categories &amp; Officer Escalation Chain</p>
+      </div>
+
+      <!-- 3.1 Interactive Visual Flowchart -->
+      <div class="bg-white rounded-2xl border border-orange-200 shadow-soft p-5 sm:p-7 blueprint-grid space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-orange-100">
+          <div>
+            <h3 class="font-display font-bold text-lg text-slate-900">Interactive End-to-End APDPMS Process Flowchart</h3>
+            <p class="text-xs text-slate-600 mt-0.5">Click any node across Phase 1, Phase 2, or Phase 3 to inspect routing rules and officer actions below.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 text-xs font-semibold">
+            <span class="inline-flex items-center gap-1.5 text-slate-700"><span class="w-2.5 h-2.5 rounded-full bg-brand-500"></span> LTP / Applicant</span>
+            <span class="inline-flex items-center gap-1.5 text-emerald-700"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Fast-Track / Approved</span>
+            <span class="inline-flex items-center gap-1.5 text-rose-700"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> Shortfall Loop</span>
+          </div>
+        </div>
+
+        <!-- PHASE 1: LTP & APPLICANT SUBMISSION -->
+        <div class="rounded-2xl bg-white/95 border border-orange-200 p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-md bg-slate-900 text-white text-xs font-bold">PHASE 1 • LTP &amp; APPLICANT SUBMISSION (STAGES 1 TO 6)</span>
+            <span class="text-xs text-slate-500 hidden sm:inline">Compiled in Draft Status</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+            <button type="button" data-flow="p1_1" class="flow-node text-left p-3 rounded-xl bg-orange-50/70 border-2 border-brand-500 hover:border-brand-600 transition cursor-pointer">
+              <span class="text-[10px] font-bold text-brand-700 uppercase block">Stage 1</span>
+              <span class="font-display font-bold text-xs sm:text-sm text-slate-900 block mt-0.5">1. Proposal</span>
+              <span class="text-[11px] text-slate-600 block mt-1">ULB, GIS, DIGIPIN, EDC &amp; Team</span>
+            </button>
+            <button type="button" data-flow="p1_2" class="flow-node text-left p-3 rounded-xl bg-orange-50/70 border-2 border-orange-200 hover:border-brand-400 transition cursor-pointer">
+              <span class="text-[10px] font-bold text-brand-700 uppercase block">Stage 2</span>
+              <span class="font-display font-bold text-xs sm:text-sm text-slate-900 block mt-0.5">2. Application</span>
+              <span class="text-[11px] text-slate-600 block mt-1">Owner KYC, Survey/TSLR, Specs</span>
+            </button>
+            <button type="button" data-flow="p1_3" class="flow-node text-left p-3 rounded-xl bg-orange-50/70 border-2 border-orange-200 hover:border-brand-400 transition cursor-pointer">
+              <span class="text-[10px] font-bold text-brand-700 uppercase block">Stage 3</span>
+              <span class="font-display font-bold text-xs sm:text-sm text-slate-900 block mt-0.5">3. Plans</span>
+              <span class="text-[11px] text-slate-600 block mt-1">PreDCR .dwg Rule Check</span>
+            </button>
+            <button type="button" data-flow="p1_4" class="flow-node text-left p-3 rounded-xl bg-orange-50/70 border-2 border-orange-200 hover:border-brand-400 transition cursor-pointer">
+              <span class="text-[10px] font-bold text-brand-700 uppercase block">Stage 4</span>
+              <span class="font-display font-bold text-xs sm:text-sm text-slate-900 block mt-0.5">4. Mortgage/NOC</span>
+              <span class="text-[11px] text-slate-600 block mt-1">10% Mortgage &amp; External NOCs</span>
+            </button>
+            <button type="button" data-flow="p1_5" class="flow-node text-left p-3 rounded-xl bg-orange-50/70 border-2 border-orange-200 hover:border-brand-400 transition cursor-pointer">
+              <span class="text-[10px] font-bold text-brand-700 uppercase block">Stage 5</span>
+              <span class="font-display font-bold text-xs sm:text-sm text-slate-900 block mt-0.5">5. Documents</span>
+              <span class="text-[11px] text-slate-600 block mt-1">Deeds, EC, TSLR, Affidavits</span>
+            </button>
+            <button type="button" data-flow="p1_6" class="flow-node text-left p-3 rounded-xl bg-brand-100/80 border-2 border-brand-300 hover:border-brand-500 transition cursor-pointer">
+              <span class="text-[10px] font-bold text-brand-800 uppercase block">Stage 6</span>
+              <span class="font-display font-bold text-xs sm:text-sm text-slate-900 block mt-0.5">6. Review &amp; Pay</span>
+              <span class="text-[11px] text-brand-900 font-medium block mt-1">Initial Fee &amp; Submit File &rarr;</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- SVG Connector -->
+        <div class="flex justify-center -my-2">
+          <svg class="w-full max-w-xl h-10 text-brand-500" viewBox="0 0 400 40" fill="none">
+            <path d="M200 0 V34" stroke="currentColor" stroke-width="2.5" class="animate-flow-line" />
+            <polygon points="200,38 194,28 206,28" fill="#F97316" />
+          </svg>
+        </div>
+
+        <!-- PHASE 2: AUTOMATED SYSTEM ROUTING & PARALLEL NOCs -->
+        <div class="rounded-2xl bg-white/95 border border-orange-200 p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-md bg-brand-600 text-white text-xs font-bold">PHASE 2 • AUTOMATED SYSTEM ROUTING &amp; PARALLEL EXTERNAL NOCs</span>
+            <span class="text-xs text-slate-500 hidden sm:inline">Immediate upon Submission</span>
+          </div>
+          <div class="grid md:grid-cols-3 gap-3">
+            <button type="button" data-flow="p2_catA" class="flow-node text-left p-4 rounded-xl bg-emerald-50/80 border-2 border-emerald-300 hover:border-emerald-500 transition cursor-pointer">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold text-emerald-800 uppercase">Category A • Fast-Track</span>
+                <span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold">0 Officer Levels</span>
+              </div>
+              <span class="font-display font-bold text-sm text-slate-900 block mt-1">Instant Registration / Self-Certification</span>
+              <span class="text-xs text-slate-700 block mt-1">Plots &le; 100 sq.m (~120 sq.yds) &amp; height &le; 7m (G+1) in approved layouts. Auto-approved immediately (₹1–₹10 fee).</span>
+            </button>
+
+            <button type="button" data-flow="p2_catBC" class="flow-node text-left p-4 rounded-xl bg-orange-50/70 border-2 border-orange-200 hover:border-brand-400 transition cursor-pointer">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold text-brand-700 uppercase">Category B &amp; C</span>
+                <span class="px-2 py-0.5 rounded bg-brand-600 text-white text-[10px] font-bold">3–5 Officer Levels</span>
+              </div>
+              <span class="font-display font-bold text-sm text-slate-900 block mt-1">Municipal Town Planning Queue</span>
+              <span class="text-xs text-slate-700 block mt-1">Locks application, generates acknowledgment number, and routes to Level 1 (TPBO) for field &amp; document scrutiny.</span>
+            </button>
+
+            <button type="button" data-flow="p2_noc" class="flow-node text-left p-4 rounded-xl bg-orange-50/70 border-2 border-orange-200 hover:border-brand-400 transition cursor-pointer">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold text-slate-700 uppercase">Parallel Routing</span>
+                <span class="px-2 py-0.5 rounded bg-slate-800 text-white text-[10px] font-bold">External Depts</span>
+              </div>
+              <span class="font-display font-bold text-sm text-slate-900 block mt-1">Concurrent External NOCs</span>
+              <span class="text-xs text-slate-700 block mt-1">Triggered simultaneously to Fire Services (18m+), Airport Authority (AAI), Irrigation, or Revenue if applicable.</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- SVG Connector -->
+        <div class="flex justify-center -my-2">
+          <svg class="w-full max-w-xl h-10 text-brand-500" viewBox="0 0 400 40" fill="none">
+            <path d="M200 0 V34" stroke="currentColor" stroke-width="2.5" class="animate-flow-line" />
+            <polygon points="200,38 194,28 206,28" fill="#F97316" />
+          </svg>
+        </div>
+
+        <!-- PHASE 3: MUNICIPAL SCRUTINY HIERARCHY & FINAL APPROVAL -->
+        <div class="rounded-2xl bg-white/95 border border-orange-200 p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-md bg-slate-900 text-white text-xs font-bold">PHASE 3 • MUNICIPAL SCRUTINY HIERARCHY &amp; PERMIT ISSUANCE</span>
+            <span class="text-xs font-semibold text-brand-700 hidden sm:inline">15–21 Working Days Standard SLA</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
+            <button type="button" data-flow="p3_l1" class="flow-node text-left p-3 rounded-xl bg-orange-50/70 border-2 border-orange-200 hover:border-brand-400 transition cursor-pointer">
+              <span class="text-[10px] font-bold text-brand-700 uppercase block">Level 1 • Field</span>
+              <span class="font-display font-bold text-xs sm:text-sm text-slate-900 block mt-0.5">TPBO (Ward Sec.)</span>
+              <span class="text-[11px] text-slate-600 block mt-1">Site visit, road width, buffer check &amp; deed verification</span>
+            </button>
+
+            <button type="button" data-flow="p3_l2" class="flow-node text-left p-3 rounded-xl bg-orange-50/70 border-2 border-orange-200 hover:border-brand-400 transition cursor-pointer">
+              <span class="text-[10px] font-bold text-brand-700 uppercase block">Level 2 • Technical</span>
+              <span class="font-display font-bold text-xs sm:text-sm text-slate-900 block mt-0.5">TPS / ACP</span>
+              <span class="text-[11px] text-slate-600 block mt-1">PreDCR audit, zoning &amp; 10% Mortgage Deed check</span>
+            </button>
+
+            <button type="button" data-flow="p3_l3" class="flow-node text-left p-3 rounded-xl bg-orange-50/70 border-2 border-orange-200 hover:border-brand-400 transition cursor-pointer">
+              <span class="text-[10px] font-bold text-brand-700 uppercase block">Level 3 • Authority</span>
+              <span class="font-display font-bold text-xs sm:text-sm text-slate-900 block mt-0.5">City Planner (CP)</span>
+              <span class="text-[11px] text-slate-600 block mt-1">Fee demand &amp; Final Sign-off for Non-High-Rise</span>
+            </button>
+
+            <button type="button" data-flow="p3_l4" class="flow-node text-left p-3 rounded-xl bg-orange-50/70 border-2 border-orange-200 hover:border-brand-400 transition cursor-pointer">
+              <span class="text-[10px] font-bold text-slate-700 uppercase block">Level 4 • High-Rise</span>
+              <span class="font-display font-bold text-xs sm:text-sm text-slate-900 block mt-0.5">Commissioner</span>
+              <span class="text-[11px] text-slate-600 block mt-1">Final sanction for &ge;18m &amp; mega commercial</span>
+            </button>
+
+            <button type="button" data-flow="p3_fee" class="flow-node text-left p-3 rounded-xl bg-orange-50/70 border-2 border-orange-200 hover:border-brand-400 transition cursor-pointer">
+              <span class="text-[10px] font-bold text-brand-700 uppercase block">Demand Notice</span>
+              <span class="font-display font-bold text-xs sm:text-sm text-slate-900 block mt-0.5">Balance Fee Pay</span>
+              <span class="text-[11px] text-slate-600 block mt-1">Development, Betterment, Cess &amp; RWH charges</span>
+            </button>
+
+            <button type="button" data-flow="p3_s7" class="flow-node text-left p-3 rounded-xl bg-emerald-600 text-white border-2 border-emerald-700 hover:border-emerald-800 transition cursor-pointer">
+              <span class="text-[10px] font-bold text-emerald-100 uppercase block">Stage 7 • Approved</span>
+              <span class="font-display font-bold text-xs sm:text-sm text-white block mt-0.5">7. Letter &amp; Permit</span>
+              <span class="text-[11px] text-emerald-50 block mt-1">Download QR Permit &amp; Sanctioned Plan</span>
+            </button>
+          </div>
+
+          <!-- Shortfall Loop Callout Bar -->
+          <button type="button" data-flow="p3_shortfall" class="flow-node w-full text-left mt-3 p-3.5 rounded-xl bg-rose-50 border-2 border-dashed border-rose-300 hover:border-rose-500 transition flex flex-col sm:flex-row sm:items-center justify-between gap-2 cursor-pointer">
+            <div class="text-xs sm:text-sm text-rose-950">
+              <span class="inline-block px-2 py-0.5 rounded bg-rose-600 text-white text-[10px] font-bold uppercase mr-2">Shortfall Loop</span>
+              <strong>Objection at Level 1, 2, or 3?</strong> Forward scrutiny pauses &rarr; File returns to <strong>LTP Dashboard</strong> with a <em>Shortfall Letter</em> &rarr; Upon uploading revised .dwg/docs, file re-enters at the <strong>exact paused officer level</strong>.
+            </div>
+            <span class="text-xs font-bold text-rose-700 shrink-0">Inspect Loop &rarr;</span>
+          </button>
+        </div>
+
+        <!-- Interactive Node Inspector Panel -->
+        <div id="flow-detail-panel" class="rounded-2xl bg-white border border-brand-200 p-5 sm:p-6 shadow-sm">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- 3.2 Building Categories by Officer Hierarchy (Categories A, B, C) -->
+      <div class="bg-white rounded-2xl border border-orange-200 p-5 sm:p-6 shadow-soft space-y-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Scrutiny Depth by Project Scale</span>
+          <h3 class="font-display font-bold text-xl text-slate-900 mt-0.5">How Many Officer Levels Does an Application Travel?</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">In a Municipal Corporation (such as Vijayawada Municipal Corporation), applications route through 0 to 5 hierarchical levels based on plot size and building height:</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-5">
+          <!-- Category A -->
+          <div class="p-5 rounded-2xl border-2 border-emerald-200 bg-emerald-50/40 space-y-2.5 searchable-card">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-lg bg-emerald-600 text-white font-display font-bold text-xs">Category A</span>
+              <span class="text-xs font-bold text-emerald-800">0 Officer Levels</span>
+            </div>
+            <h4 class="font-display font-bold text-base text-slate-900">Instant Registration / Self-Certification</h4>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              <strong>Applies to:</strong> Small residential plots up to <strong>100 sq. meters</strong> (~120 sq. yards) with height up to <strong>7m (G+1)</strong> in an approved layout.
+            </p>
+            <div class="pt-2 border-t border-emerald-200/80 text-xs font-medium text-emerald-900">
+              <strong>Workflow:</strong> Auto-approved immediately upon nominal fee payment (₹1–₹10) without waiting for officer scrutiny (subject to random post-verification).
+            </div>
+          </div>
+
+          <!-- Category B -->
+          <div class="p-5 rounded-2xl border-2 border-brand-300 bg-brand-50/50 space-y-2.5 searchable-card">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-lg bg-brand-600 text-white font-display font-bold text-xs">Category B</span>
+              <span class="text-xs font-bold text-brand-800">3 to 4 Officer Levels</span>
+            </div>
+            <h4 class="font-display font-bold text-base text-slate-900">Standard Non-High-Rise Buildings</h4>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              <strong>Applies to:</strong> Residential houses and low-rise buildings <strong>above 100 sq.m and up to 15m / 18m height</strong>.
+            </p>
+            <div class="pt-2 border-t border-brand-200 text-xs font-semibold text-brand-900">
+              <strong>Workflow:</strong> TPBO (Level 1) &rarr; TPS / ACP (Level 2) &rarr; City Planner (Level 3 Final Authority).
+            </div>
+          </div>
+
+          <!-- Category C -->
+          <div class="p-5 rounded-2xl border-2 border-orange-200 bg-orange-50/40 space-y-2.5 searchable-card">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-lg bg-slate-900 text-white font-display font-bold text-xs">Category C</span>
+              <span class="text-xs font-bold text-slate-800">4 to 5 Officer Levels</span>
+            </div>
+            <h4 class="font-display font-bold text-base text-slate-900">High-Rise, Commercial &amp; Multi-Storied</h4>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              <strong>Applies to:</strong> Buildings <strong>18m and above</strong>, group housing, large commercial/institutional projects, or cases requiring external NOCs.
+            </p>
+            <div class="pt-2 border-t border-orange-200 text-xs font-medium text-slate-900">
+              <strong>Workflow:</strong> TPBO &rarr; TPS / ACP &rarr; City Planner &rarr; Municipal Commissioner (+ parallel External NOCs).
+            </div>
+          </div>
+        </div>
+
+        <!-- Statutory Timeline & Post-Approval Obligations -->
+        <div class="grid md:grid-cols-2 gap-4 pt-3 border-t border-orange-100">
+          <div class="p-4 rounded-xl bg-orange-50/70 border border-orange-200">
+            <h4 class="font-display font-bold text-sm text-slate-900 mb-1">Statutory Approval Timeline (Ease of Doing Business)</h4>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              Complete applications without shortfalls are typically processed within <strong>15 to 21 working days</strong> (and up to <strong>30 working days</strong> if external NOCs such as Fire, AAI, or Irrigation are required).
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200">
+            <h4 class="font-display font-bold text-sm text-slate-900 mb-1">Mandatory Post-Approval Obligations</h4>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              Before starting construction, your LTP must file a <strong>Commencement Notice</strong> on APDPMS, display the <strong>permit details board at the construction site</strong>, and apply for an <strong>Occupancy Certificate (OC)</strong> once construction finishes.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: People & Roles Involved (Complete Governance Hierarchy) -->
+    <section id="section-4" class="scroll-mt-24 space-y-6 searchable-section" data-keywords="people roles involved governance hierarchy ltp licensed surveyor supervisor architect civil engineer structural engineer external noc departments fire services airport authority aai irrigation revenue level 1 tpbo town planning building overseer ward secretariat level 2 tps acp town planning supervisor assistant city planner level 3 city planner cp level 4 municipal commissioner">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-orange-200 pb-4">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-md bg-brand-100 text-brand-700 text-xs font-bold uppercase tracking-wider mb-1.5">Section 04</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">People &amp; Roles Involved (Governance Hierarchy)</h2>
+        </div>
+        <p class="text-sm text-slate-500 font-medium">LTP Professionals, External Agencies &amp; Municipal Scrutiny Officers</p>
+      </div>
+
+      <!-- 3 LTP Professional Sub-Roles -->
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="bg-white rounded-2xl border border-orange-200/90 p-5 shadow-soft searchable-card">
+          <div class="flex items-center justify-between mb-2">
+            <span class="px-2.5 py-0.5 rounded-md bg-brand-600 text-white font-display font-bold text-xs">LTP • Tier 1</span>
+            <span class="text-xs font-semibold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-full border border-brand-200">Small Residential</span>
+          </div>
+          <h3 class="font-display font-bold text-base text-slate-900">Licensed Surveyor / Supervisor</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+            Registered with local bodies to prepare and submit plans for <strong>smaller residential houses</strong>—typically up to <strong>G+1 or G+2</strong> within prescribed plot limits.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-orange-200/90 p-5 shadow-soft searchable-card">
+          <div class="flex items-center justify-between mb-2">
+            <span class="px-2.5 py-0.5 rounded-md bg-brand-600 text-white font-display font-bold text-xs">LTP • Tier 2</span>
+            <span class="text-xs font-semibold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-full border border-brand-200">Larger / Multi-Story</span>
+          </div>
+          <h3 class="font-display font-bold text-base text-slate-900">Licensed Architect / Civil Engineer</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+            Required for <strong>larger residential homes, apartment complexes, commercial buildings, or institutional designs</strong> exceeding Surveyor limits.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-orange-200/90 p-5 shadow-soft searchable-card">
+          <div class="flex items-center justify-between mb-2">
+            <span class="px-2.5 py-0.5 rounded-md bg-brand-600 text-white font-display font-bold text-xs">LTP • Tier 3</span>
+            <span class="text-xs font-semibold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-full border border-brand-200">G+2 or Taller</span>
+          </div>
+          <h3 class="font-display font-bold text-base text-slate-900">Registered Structural Engineer</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+            Required alongside the Architect or Civil Engineer whenever a building is <strong>G+2 or taller</strong> to certify foundation and load-bearing safety.
+          </p>
+        </div>
+      </div>
+
+      <!-- Complete Role Hierarchy Table -->
+      <div class="bg-white rounded-2xl border border-orange-200 shadow-soft overflow-hidden">
+        <div class="p-5 bg-gradient-to-r from-brand-50 via-white to-orange-50 border-b border-orange-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="font-display font-bold text-lg text-slate-900">Complete Workflow Role Matrix: Who They Are &amp; What They Do</h3>
+            <p class="text-xs text-slate-600">End-to-end responsibilities and decision outcomes from submission to final sanction.</p>
+          </div>
+          <span class="text-xs font-bold text-brand-700 bg-white px-3 py-1 rounded-lg border border-orange-200 self-start sm:self-center">6 Governance Tiers</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-900 text-white text-xs uppercase tracking-wider">
+                <th class="py-3.5 px-4 font-bold">Stage / Role</th>
+                <th class="py-3.5 px-4 font-bold">Who They Are</th>
+                <th class="py-3.5 px-4 font-bold">Core Responsibility</th>
+                <th class="py-3.5 px-4 font-bold">Possible Outcomes</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-orange-100 text-xs sm:text-sm">
+              <tr class="hover:bg-orange-50/40 transition searchable-card">
+                <td class="py-4 px-4 font-bold text-slate-900 align-top">
+                  LTP (Surveyor / Architect / Engineer)
+                  <span class="block text-[11px] font-semibold text-brand-600 mt-0.5">Applicant Representative</span>
+                </td>
+                <td class="py-4 px-4 text-slate-700 align-top">Private licensed professional hired by the property owner</td>
+                <td class="py-4 px-4 text-slate-700 align-top">Prepares PreDCR CAD drawings (.dwg), uploads deeds/affidavits, submits application, and resolves shortfalls</td>
+                <td class="py-4 px-4 align-top">
+                  <span class="inline-block px-2.5 py-1 rounded-lg bg-brand-50 text-brand-800 border border-brand-200 text-xs font-semibold">
+                    Submits file or replies to Shortfall Letter
+                  </span>
+                </td>
+              </tr>
+
+              <tr class="hover:bg-orange-50/40 transition searchable-card">
+                <td class="py-4 px-4 font-bold text-slate-900 align-top">
+                  External NOC Departments
+                  <span class="block text-[11px] font-semibold text-slate-500 mt-0.5">Parallel Routing (If applicable)</span>
+                </td>
+                <td class="py-4 px-4 text-slate-700 align-top">Fire Services, Airport Authority (AAI), Irrigation, Revenue, Railways</td>
+                <td class="py-4 px-4 text-slate-700 align-top">Verifies fire safety provisions, flight-path height limits, or canal/government land buffer zones</td>
+                <td class="py-4 px-4 align-top">
+                  <span class="inline-block px-2.5 py-1 rounded-lg bg-orange-50 text-slate-800 border border-orange-200 text-xs font-semibold">
+                    Issues NOC or raises departmental objection
+                  </span>
+                </td>
+              </tr>
+
+              <tr class="hover:bg-orange-50/40 transition searchable-card">
+                <td class="py-4 px-4 font-bold text-slate-900 align-top">
+                  Level 1: TPBO (Ward Secretariat)
+                  <span class="block text-[11px] font-semibold text-brand-600 mt-0.5">Field Scrutiny Officer</span>
+                </td>
+                <td class="py-4 px-4 text-slate-700 align-top">Field-level Town Planning Building Overseer</td>
+                <td class="py-4 px-4 text-slate-700 align-top">Conducts physical site inspection, measures abutting road width, checks encroachments/buffers, and verifies legal docs</td>
+                <td class="py-4 px-4 align-top">
+                  <span class="inline-block px-2.5 py-1 rounded-lg bg-orange-50 text-slate-800 border border-orange-200 text-xs font-semibold">
+                    Forwards inspection report to Level 2 or issues Shortfall Letter
+                  </span>
+                </td>
+              </tr>
+
+              <tr class="hover:bg-orange-50/40 transition searchable-card">
+                <td class="py-4 px-4 font-bold text-slate-900 align-top">
+                  Level 2: TPS / ACP
+                  <span class="block text-[11px] font-semibold text-brand-600 mt-0.5">Supervisory Technical Officer</span>
+                </td>
+                <td class="py-4 px-4 text-slate-700 align-top">Town Planning Supervisor / Assistant City Planner</td>
+                <td class="py-4 px-4 text-slate-700 align-top">Audits PreDCR technical rules, Master Plan land-use zoning, external NOCs, and 10% Mortgage Deed registration</td>
+                <td class="py-4 px-4 align-top">
+                  <span class="inline-block px-2.5 py-1 rounded-lg bg-orange-50 text-slate-800 border border-orange-200 text-xs font-semibold">
+                    Recommends approval to Level 3 or returns for clarification
+                  </span>
+                </td>
+              </tr>
+
+              <tr class="hover:bg-orange-50/40 transition searchable-card">
+                <td class="py-4 px-4 font-bold text-slate-900 align-top">
+                  Level 3: City Planner (CP)
+                  <span class="block text-[11px] font-semibold text-emerald-700 mt-0.5">Non-High-Rise Approving Authority</span>
+                </td>
+                <td class="py-4 px-4 text-slate-700 align-top">Head of Municipal Town Planning Wing</td>
+                <td class="py-4 px-4 text-slate-700 align-top">Final technical review, validates statutory fee demand calculation, and approves non-high-rise buildings</td>
+                <td class="py-4 px-4 align-top">
+                  <span class="inline-block px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold">
+                    Approves permit (non-high-rise) or escalates high-rise to Level 4
+                  </span>
+                </td>
+              </tr>
+
+              <tr class="hover:bg-orange-50/40 transition searchable-card">
+                <td class="py-4 px-4 font-bold text-slate-900 align-top">
+                  Level 4: Municipal Commissioner
+                  <span class="block text-[11px] font-semibold text-slate-600 mt-0.5">High-Rise &amp; Special Projects Authority</span>
+                </td>
+                <td class="py-4 px-4 text-slate-700 align-top">Administrative Head of the Municipal Corporation</td>
+                <td class="py-4 px-4 text-slate-700 align-top">Final sanctioning authority for high-rise buildings (18m+), mega commercial complexes, and group developments</td>
+                <td class="py-4 px-4 align-top">
+                  <span class="inline-block px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-semibold">
+                    Grants final administrative sanction
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: Non-Approval & Intermediate Outcomes in APDPMS -->
+    <section id="section-5" class="scroll-mt-24 space-y-6 searchable-section" data-keywords="non-approval intermediate outcomes apdpms shortfall raised returned to ltp payment pending demand notice issued noc pending external department objection site inspection hold encroachment pre-construction alert application rejected refused auto-closed lapsed due to inaction withdrawn cancelled by applicant">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-orange-200 pb-4">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-md bg-brand-100 text-brand-700 text-xs font-bold uppercase tracking-wider mb-1.5">Section 05</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">Non-Approval &amp; Intermediate Outcomes in APDPMS</h2>
+        </div>
+        <p class="text-sm text-slate-500 font-medium">7 Intermediate Holds, Rejections &amp; Required Corrective Actions</p>
+      </div>
+
+      <p class="text-sm sm:text-base text-slate-600 max-w-4xl">
+        In APDPMS, an application does not always move straight from <strong>Submitted</strong> to <strong>Approved</strong>. Depending on document completeness, AutoCAD accuracy, site inspection findings, and statutory fee payments, officers or the automated rule engine can place a file into any of <strong>7 intermediate or negative statuses</strong>.
+      </p>
+
+      <!-- Filterable Quick Index & Detailed Breakdown -->
+      <div class="bg-white rounded-2xl border border-orange-200 p-5 sm:p-6 shadow-soft space-y-6">
+        <!-- Quick Filter Pills -->
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-orange-100 pb-4 no-print">
+          <div class="flex flex-wrap gap-2" id="outcome-filter-tabs">
+            <button type="button" data-outcome-cat="all" class="outcome-tab px-3.5 py-1.5 rounded-xl text-xs font-bold bg-brand-600 text-white shadow-sm transition cursor-pointer">All 7 Outcomes</button>
+            <button type="button" data-outcome-cat="recoverable" class="outcome-tab px-3.5 py-1.5 rounded-xl text-xs font-bold bg-orange-50 text-slate-700 hover:bg-brand-100 border border-orange-200 transition cursor-pointer">Recoverable Holds (1–4)</button>
+            <button type="button" data-outcome-cat="closed" class="outcome-tab px-3.5 py-1.5 rounded-xl text-xs font-bold bg-orange-50 text-slate-700 hover:bg-brand-100 border border-orange-200 transition cursor-pointer">Terminal / Closed Statuses (5–7)</button>
+          </div>
+          <span class="text-xs font-semibold text-slate-500">Why It Happens &amp; Exact Action Plan</span>
+        </div>
+
+        <!-- 7 Outcome Cards -->
+        <div class="grid md:grid-cols-2 gap-5" id="outcomes-grid">
+          <!-- Outcome 1: Shortfall Raised -->
+          <article class="outcome-card rounded-2xl border-2 border-brand-300 bg-brand-50/40 p-5 sm:p-6 space-y-3 searchable-card" data-outcome-type="recoverable">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-brand-600 text-white font-display font-bold text-xs">Outcome 01 • Most Common</span>
+              <span class="text-xs font-bold text-brand-800 bg-white px-2.5 py-0.5 rounded-full border border-brand-200">7–15 Days Reply Window</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-slate-900">1. Shortfall Raised (Returned to LTP for Correction)</h3>
+            <div class="space-y-2.5 text-xs sm:text-sm">
+              <div class="p-3.5 rounded-xl bg-white border border-orange-100">
+                <strong class="text-slate-900 block mb-1">Why It Reaches This Status:</strong>
+                <p class="text-slate-600 leading-relaxed">A Town Planning officer (TPBO, TPS/ACP, or City Planner) finds missing documents, unclear scans, mismatched measurements between the Sale Deed and CAD drawing, or a technical flaw in the PreDCR plan.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white border border-brand-200">
+                <strong class="text-brand-800 block mb-1">Actions You Must Take:</strong>
+                <ul class="space-y-1 text-slate-700">
+                  <li>• Open the <strong>Shortfall Letter</strong> on your APDPMS dashboard to read the officer's point-by-point remarks.</li>
+                  <li>• Fix the AutoCAD drawing (for setback/layer issues) or obtain the missing legal document (e.g., updated EC or Link Document).</li>
+                  <li>• Re-upload corrected files and submit your <strong>Shortfall Compliance Reply</strong> within <strong>7 to 15 days</strong>. The file resumes at the <strong>exact officer level where it paused</strong>.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- Outcome 2: Payment Pending / Demand Notice Issued -->
+          <article class="outcome-card rounded-2xl border border-orange-200 bg-orange-50/30 p-5 sm:p-6 space-y-3 searchable-card" data-outcome-type="recoverable">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-white font-display font-bold text-xs">Outcome 02 • Fee Hold</span>
+              <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">Scrutiny Passed</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-slate-900">2. Payment Pending / Demand Notice Issued</h3>
+            <div class="space-y-2.5 text-xs sm:text-sm">
+              <div class="p-3.5 rounded-xl bg-white border border-orange-100">
+                <strong class="text-slate-900 block mb-1">Why It Reaches This Status:</strong>
+                <p class="text-slate-600 leading-relaxed">Technical scrutiny and physical site inspection are complete, and the City Planner has approved the fee calculation—but the system holds final permit issuance until balance statutory charges (Development Charges, Betterment Fees, Impact Fees, Labour Cess, or Rainwater Harvesting deposits) are paid.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white border border-orange-200">
+                <strong class="text-brand-800 block mb-1">Actions You Must Take:</strong>
+                <ul class="space-y-1 text-slate-700">
+                  <li>• Download the <strong>Fee Intimation / Demand Notice</strong> from the portal and verify the fee breakup.</li>
+                  <li>• Complete the online payment via net banking, card, or UPI under <strong>Review &amp; Pay</strong>.</li>
+                  <li>• Once payment confirms, APDPMS automatically moves the status to <strong>Approved</strong> and unlocks <strong>Stage 7 (Letter)</strong>.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- Outcome 3: NOC Pending / External Department Objection -->
+          <article class="outcome-card rounded-2xl border border-orange-200 bg-orange-50/30 p-5 sm:p-6 space-y-3 searchable-card" data-outcome-type="recoverable">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-white font-display font-bold text-xs">Outcome 03 • External Hold</span>
+              <span class="text-xs font-bold text-slate-700 bg-white px-2.5 py-0.5 rounded-full border border-orange-200">30-Day NOC SLA</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-slate-900">3. NOC Pending / External Department Objection</h3>
+            <div class="space-y-2.5 text-xs sm:text-sm">
+              <div class="p-3.5 rounded-xl bg-white border border-orange-100">
+                <strong class="text-slate-900 block mb-1">Why It Reaches This Status:</strong>
+                <p class="text-slate-600 leading-relaxed">The plot falls near a restricted corridor (airport funnel zone, irrigation canal, railway line, or high-tension power line) or exceeds height thresholds requiring a Fire NOC, and the external department has not responded or has raised a technical objection.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white border border-orange-200">
+                <strong class="text-brand-800 block mb-1">Actions You Must Take:</strong>
+                <ul class="space-y-1 text-slate-700">
+                  <li>• Check which external agency is holding the file on your APDPMS status tracker.</li>
+                  <li>• If an objection is raised, revise building height, setbacks, or fire-safety provisions as instructed and upload compliance details.</li>
+                  <li>• Follow up directly with the respective department if the NOC exceeds the 30-day SLA window.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- Outcome 4: Site Inspection Hold -->
+          <article class="outcome-card rounded-2xl border border-orange-200 bg-orange-50/30 p-5 sm:p-6 space-y-3 searchable-card" data-outcome-type="recoverable">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-amber-600 text-white font-display font-bold text-xs">Outcome 04 • Field Alert</span>
+              <span class="text-xs font-bold text-amber-800 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200">TPBO Inspection</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-slate-900">4. Site Inspection Hold (Encroachment or Pre-Construction)</h3>
+            <div class="space-y-2.5 text-xs sm:text-sm">
+              <div class="p-3.5 rounded-xl bg-white border border-orange-100">
+                <strong class="text-slate-900 block mb-1">Why It Reaches This Status:</strong>
+                <p class="text-slate-600 leading-relaxed">During the physical site visit, the TPBO discovers that construction has already started without permission, plot boundaries overlap a road/nala buffer zone, or the actual road width on the ground is narrower than shown in the drawing.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white border border-orange-200">
+                <strong class="text-brand-800 block mb-1">Actions You Must Take:</strong>
+                <ul class="space-y-1 text-slate-700">
+                  <li>• <strong>If road width/boundary differs:</strong> Revise the architectural drawing to match actual ground measurements (reducing height or increasing front setback if the road is narrower).</li>
+                  <li>• <strong>If unauthorized work started:</strong> Stop construction immediately; pay any compounding/penal charges assessed by the municipality before processing resumes.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- Outcome 5: Application Rejected / Refused -->
+          <article class="outcome-card rounded-2xl border border-red-200 bg-red-50/30 p-5 sm:p-6 space-y-3 searchable-card" data-outcome-type="closed">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-red-600 text-white font-display font-bold text-xs">Outcome 05 • Terminal</span>
+              <span class="text-xs font-bold text-red-700 bg-white px-2.5 py-0.5 rounded-full border border-red-200">Cannot Reopen Directly</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-slate-900">5. Application Rejected / Refused</h3>
+            <div class="space-y-2.5 text-xs sm:text-sm">
+              <div class="p-3.5 rounded-xl bg-white border border-red-100">
+                <strong class="text-slate-900 block mb-1">Why It Reaches This Status:</strong>
+                <p class="text-slate-600 leading-relaxed">The proposal violates non-compoundable legal rules—such as disputed land ownership, construction inside a prohibited water-body buffer (FTL), incompatible Master Plan zoning without Change of Land Use (CLU), or failure to reply to multiple Shortfall Letters.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white border border-red-200">
+                <strong class="text-red-800 block mb-1">Actions You Must Take:</strong>
+                <ul class="space-y-1 text-slate-700">
+                  <li>• Download the formal <strong>Rejection Order</strong> to review the exact legal grounds cited.</li>
+                  <li>• Resolve the root legal blocker offline first (e.g., applying for CLU, LRS regularization, or resolving title disputes).</li>
+                  <li>• File a <strong>fresh application</strong> on APDPMS with corrected records (rejected files cannot be reopened directly).</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- Outcome 6: Auto-Closed / Lapsed Due to Inaction -->
+          <article class="outcome-card rounded-2xl border border-orange-200 bg-orange-50/30 p-5 sm:p-6 space-y-3 searchable-card" data-outcome-type="closed">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-white font-display font-bold text-xs">Outcome 06 • Expired</span>
+              <span class="text-xs font-bold text-slate-700 bg-white px-2.5 py-0.5 rounded-full border border-orange-200">30–60 Days Window</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-slate-900">6. Auto-Closed / Lapsed Due to Inaction</h3>
+            <div class="space-y-2.5 text-xs sm:text-sm">
+              <div class="p-3.5 rounded-xl bg-white border border-orange-100">
+                <strong class="text-slate-900 block mb-1">Why It Reaches This Status:</strong>
+                <p class="text-slate-600 leading-relaxed">A Shortfall Letter or Fee Demand Notice remained unanswered or unpaid beyond the maximum permissible statutory window (typically <strong>30 to 60 days</strong> depending on the notice type), causing APDPMS to auto-close the file.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white border border-orange-200">
+                <strong class="text-brand-800 block mb-1">Actions You Must Take:</strong>
+                <ul class="space-y-1 text-slate-700">
+                  <li>• Check whether the portal allows a restoration request with late fees (permitted only in rare cases).</li>
+                  <li>• Otherwise, re-create the proposal as a <strong>new application</strong> and ensure timely replies to all notices.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- Outcome 7: Withdrawn / Cancelled by Applicant -->
+          <article class="outcome-card md:col-span-2 rounded-2xl border border-orange-200 bg-orange-50/30 p-5 sm:p-6 space-y-3 searchable-card" data-outcome-type="closed">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-700 text-white font-display font-bold text-xs">Outcome 07 • Voluntary Closure</span>
+              <span class="text-xs font-bold text-slate-600 bg-white px-2.5 py-0.5 rounded-full border border-orange-200">Applicant-Initiated</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-slate-900">7. Withdrawn / Cancelled by Applicant</h3>
+            <div class="grid md:grid-cols-2 gap-4 text-xs sm:text-sm">
+              <div class="p-3.5 rounded-xl bg-white border border-orange-100">
+                <strong class="text-slate-900 block mb-1">Why It Reaches This Status:</strong>
+                <p class="text-slate-600 leading-relaxed">The property owner decides to cancel the project, sell the plot, or fundamentally redesign the building (e.g., switching from an independent house to a commercial complex) before final sanction, and the LTP submits a formal withdrawal request.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white border border-orange-200">
+                <strong class="text-brand-800 block mb-1">Actions You Must Take:</strong>
+                <p class="text-slate-700 leading-relaxed">No further action is needed on the closed file; note that initial scrutiny fees already paid are generally non-refundable, and a fresh application is required if you choose to build later.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: Building Classifications (G.O.Ms.No.119) & 6 PreDCR Technical Regulations -->
+    <section id="section-6" class="scroll-mt-24 space-y-8 searchable-section" data-keywords="building classifications g.o.ms.no.119 predcr occupancy usage residential commercial mercantile office business mixed-use institutional assembly industrial storage warehouse hazardous low-rise non-high-rise high-rise 18m 24m stilt floor group development multi-block schemes minimum abutting road width 9m 30 ft 12m 18m 24m permissible building height 7m 10m g+1 g+2 staircase headroom lift machine room overhead water tank mandatory setbacks front rear side 1.5m 3m 7.5m parking requirements 20% 30% stilt cellar basement proximity buffer zone water bodies ftl rivers canals lakes nalas high-tension power lines railways airports heritage fire safety sustainability energy codes fire noc 18m rainwater harvesting solar open green space 10% cctv">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-orange-200 pb-4">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-md bg-brand-100 text-brand-700 text-xs font-bold uppercase tracking-wider mb-1.5">Section 06</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">Building Classifications (G.O.Ms.No.119) &amp; 6 PreDCR Rules</h2>
+        </div>
+        <p class="text-sm text-slate-500 font-medium">9 Occupancy Classes, 3 Structural Tiers &amp; 6 Automated CAD Checks</p>
+      </div>
+
+      <!-- Part A & B: Building Classifications -->
+      <div class="bg-white rounded-2xl border border-orange-200 p-5 sm:p-6 shadow-soft space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-orange-100 pb-4 no-print">
+          <div class="flex flex-wrap gap-2" role="tablist">
+            <button type="button" data-class-tab="occupancy" class="class-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-brand-600 text-white shadow-sm transition cursor-pointer">
+              Part A: By Occupancy / Usage (9 Types)
+            </button>
+            <button type="button" data-class-tab="height" class="class-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-orange-50 text-slate-700 hover:bg-brand-100 border border-orange-200 transition cursor-pointer">
+              Part B: By Height &amp; Structure (3 Tiers)
+            </button>
+            <button type="button" data-class-tab="both" class="class-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-orange-50 text-slate-700 hover:bg-brand-100 border border-orange-200 transition cursor-pointer">
+              Show All (12)
+            </button>
+          </div>
+          <span class="text-xs font-semibold text-slate-500">Enforced automatically via PreDCR layers</span>
+        </div>
+
+        <!-- Part A: 9 Occupancy Types -->
+        <div id="class-panel-occupancy" class="space-y-4">
+          <h3 class="font-display font-bold text-lg text-slate-900">Part A: Types of Buildings by Occupancy / Usage (9 Classes)</h3>
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="p-4 rounded-2xl border border-orange-200/80 bg-orange-50/30 hover:bg-white hover:border-brand-400 transition searchable-card">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="px-2 py-0.5 rounded bg-brand-600 text-white font-display font-bold text-xs">01</span>
+                <span class="text-[11px] font-bold text-brand-700 uppercase">Habitation</span>
+              </div>
+              <h4 class="font-display font-bold text-base text-slate-900">Residential Buildings</h4>
+              <p class="text-xs text-slate-600 mt-1">Independent houses, duplexes, row houses, apartment complexes, and group housing for family living.</p>
+            </div>
+
+            <div class="p-4 rounded-2xl border border-orange-200/80 bg-orange-50/30 hover:bg-white hover:border-brand-400 transition searchable-card">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="px-2 py-0.5 rounded bg-brand-600 text-white font-display font-bold text-xs">02</span>
+                <span class="text-[11px] font-bold text-brand-700 uppercase">Retail &amp; Trade</span>
+              </div>
+              <h4 class="font-display font-bold text-base text-slate-900">Commercial / Mercantile</h4>
+              <p class="text-xs text-slate-600 mt-1">Standalone shops, retail stores, supermarkets, and shopping malls selling goods to the public.</p>
+            </div>
+
+            <div class="p-4 rounded-2xl border border-orange-200/80 bg-orange-50/30 hover:bg-white hover:border-brand-400 transition searchable-card">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="px-2 py-0.5 rounded bg-brand-600 text-white font-display font-bold text-xs">03</span>
+                <span class="text-[11px] font-bold text-brand-700 uppercase">Workplaces</span>
+              </div>
+              <h4 class="font-display font-bold text-base text-slate-900">Office / Business Buildings</h4>
+              <p class="text-xs text-slate-600 mt-1">IT parks, corporate offices, banks, and consultancy centers used for professional/financial transactions.</p>
+            </div>
+
+            <div class="p-4 rounded-2xl border border-orange-200/80 bg-orange-50/30 hover:bg-white hover:border-brand-400 transition searchable-card">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="px-2 py-0.5 rounded bg-brand-600 text-white font-display font-bold text-xs">04</span>
+                <span class="text-[11px] font-bold text-brand-700 uppercase">Hybrid Use</span>
+              </div>
+              <h4 class="font-display font-bold text-base text-slate-900">Mixed-Use Buildings</h4>
+              <p class="text-xs text-slate-600 mt-1">Combines residential and commercial/office uses (e.g., ground/first-floor retail shops with upper-floor apartments).</p>
+            </div>
+
+            <div class="p-4 rounded-2xl border border-orange-200/80 bg-orange-50/30 hover:bg-white hover:border-brand-400 transition searchable-card">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="px-2 py-0.5 rounded bg-brand-600 text-white font-display font-bold text-xs">05</span>
+                <span class="text-[11px] font-bold text-brand-700 uppercase">Public Welfare</span>
+              </div>
+              <h4 class="font-display font-bold text-base text-slate-900">Institutional Buildings</h4>
+              <p class="text-xs text-slate-600 mt-1">Schools, colleges, hospitals, nursing homes, hostels, and supervised care institutions.</p>
+            </div>
+
+            <div class="p-4 rounded-2xl border border-orange-200/80 bg-orange-50/30 hover:bg-white hover:border-brand-400 transition searchable-card">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="px-2 py-0.5 rounded bg-brand-600 text-white font-display font-bold text-xs">06</span>
+                <span class="text-[11px] font-bold text-brand-700 uppercase">Public Gathering</span>
+              </div>
+              <h4 class="font-display font-bold text-base text-slate-900">Assembly Buildings</h4>
+              <p class="text-xs text-slate-600 mt-1">Cinema theaters, marriage halls (<em>Kalyana Mandapams</em>), auditoriums, places of worship, and transit terminals.</p>
+            </div>
+
+            <div class="p-4 rounded-2xl border border-orange-200/80 bg-orange-50/30 hover:bg-white hover:border-brand-400 transition searchable-card">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="px-2 py-0.5 rounded bg-brand-600 text-white font-display font-bold text-xs">07</span>
+                <span class="text-[11px] font-bold text-brand-700 uppercase">Manufacturing</span>
+              </div>
+              <h4 class="font-display font-bold text-base text-slate-900">Industrial Buildings</h4>
+              <p class="text-xs text-slate-600 mt-1">Factories, mills, laboratories, dairies, and processing/assembly plants.</p>
+            </div>
+
+            <div class="p-4 rounded-2xl border border-orange-200/80 bg-orange-50/30 hover:bg-white hover:border-brand-400 transition searchable-card">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="px-2 py-0.5 rounded bg-brand-600 text-white font-display font-bold text-xs">08</span>
+                <span class="text-[11px] font-bold text-brand-700 uppercase">Logistics</span>
+              </div>
+              <h4 class="font-display font-bold text-base text-slate-900">Storage &amp; Warehouse</h4>
+              <p class="text-xs text-slate-600 mt-1">Cold storages, godowns, freight depots, and multi-level vehicle parking complexes.</p>
+            </div>
+
+            <div class="p-4 rounded-2xl border border-red-200/80 bg-red-50/30 hover:bg-white hover:border-red-400 transition searchable-card">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="px-2 py-0.5 rounded bg-red-600 text-white font-display font-bold text-xs">09</span>
+                <span class="text-[11px] font-bold text-red-700 uppercase">High-Risk Regulated</span>
+              </div>
+              <h4 class="font-display font-bold text-base text-slate-900">Hazardous Buildings</h4>
+              <p class="text-xs text-slate-600 mt-1">Facilities storing or manufacturing explosive, flammable, toxic, or corrosive materials under strict buffer zones.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Part B: 3 Height & Structure Tiers -->
+        <div id="class-panel-height" class="hidden space-y-4 pt-2">
+          <h3 class="font-display font-bold text-lg text-slate-900">Part B: Types of Buildings by Height &amp; Structure (3 Tiers)</h3>
+          <div class="grid md:grid-cols-3 gap-5">
+            <div class="p-5 rounded-2xl border border-orange-200 bg-orange-50/40 space-y-2 searchable-card">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-white font-display font-bold text-xs">Tier 01</span>
+                <span class="text-xs font-bold text-brand-700">&lt; 18m / 24m</span>
+              </div>
+              <h4 class="font-display font-bold text-base text-slate-900">Low-Rise / Non-High-Rise Buildings</h4>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Buildings below <strong>18m (or 24m depending on occupancy category)</strong>, covering independent homes and standard mid-rise apartments.
+              </p>
+            </div>
+
+            <div class="p-5 rounded-2xl border border-brand-300 bg-brand-50/50 space-y-2 searchable-card">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-lg bg-brand-600 text-white font-display font-bold text-xs">Tier 02</span>
+                <span class="text-xs font-bold text-brand-700">&ge; 18m / 24m</span>
+              </div>
+              <h4 class="font-display font-bold text-base text-slate-900">High-Rise Buildings</h4>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Buildings <strong>18m / 24m and above (including the stilt floor)</strong>, requiring wider abutting roads, larger setbacks, and mandatory Fire NOC.
+              </p>
+            </div>
+
+            <div class="p-5 rounded-2xl border border-orange-200 bg-orange-50/40 space-y-2 searchable-card">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-white font-display font-bold text-xs">Tier 03</span>
+                <span class="text-xs font-bold text-brand-700">Multi-Block</span>
+              </div>
+              <h4 class="font-display font-bold text-base text-slate-900">Group Development / Multi-Block Schemes</h4>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Integrated campuses or gated housing/commercial projects with <strong>multiple building blocks</strong>, internal roads, organized green open space, and shared amenities.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 Core Technical Regulations Checked by PreDCR -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="bg-white rounded-2xl border border-orange-200/90 p-5 shadow-soft searchable-card">
+          <span class="px-2.5 py-0.5 rounded bg-brand-600 text-white font-display font-bold text-xs">PreDCR Rule 01</span>
+          <h3 class="font-display font-bold text-base text-slate-900 mt-2">Minimum Abutting Road Width</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+            <strong>Min. 9m (30 ft)</strong> for standard residential buildings up to 5 floors in new approved layouts; <strong>12m, 18m, or 24m+</strong> required for commercial buildings, hospitals, colleges, and high-rises.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-orange-200/90 p-5 shadow-soft searchable-card">
+          <span class="px-2.5 py-0.5 rounded bg-brand-600 text-white font-display font-bold text-xs">PreDCR Rule 02</span>
+          <h3 class="font-display font-bold text-base text-slate-900 mt-2">Permissible Building Height</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+            Small plots (&lt;100 sq.m) are typically capped at <strong>7m to 10m (G+1 or G+2)</strong>. Staircase headroom, lift machine rooms, and overhead water tanks are <strong>excluded</strong> from height limits.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-orange-200/90 p-5 shadow-soft searchable-card">
+          <span class="px-2.5 py-0.5 rounded bg-brand-600 text-white font-display font-bold text-xs">PreDCR Rule 03</span>
+          <h3 class="font-display font-bold text-base text-slate-900 mt-2">Mandatory Front, Rear &amp; Side Setbacks</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+            Front setback scales with road width (<strong>1.5m</strong> on narrow streets to <strong>3m–7.5m+</strong> on main roads); side/rear setbacks start around <strong>1.0m–1.5m</strong> for small houses and reach <strong>3m–6m+</strong> for taller buildings.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-orange-200/90 p-5 shadow-soft searchable-card">
+          <span class="px-2.5 py-0.5 rounded bg-brand-600 text-white font-display font-bold text-xs">PreDCR Rule 04</span>
+          <h3 class="font-display font-bold text-base text-slate-900 mt-2">Parking Requirements (Stilt / Cellar)</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+            Typically <strong>20% to 30%+ of built-up area</strong> for apartments/commercial buildings. <strong>Stilt parking</strong> is permitted on 100–500 sq.m plots; <strong>Cellar (basement)</strong> parking applies on larger plots (&gt;750–1,000 sq.m).
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-orange-200/90 p-5 shadow-soft searchable-card">
+          <span class="px-2.5 py-0.5 rounded bg-brand-600 text-white font-display font-bold text-xs">PreDCR Rule 05</span>
+          <h3 class="font-display font-bold text-base text-slate-900 mt-2">Proximity &amp; Buffer Zone Restrictions</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+            Zero construction inside <strong>Full Tank Level (FTL)</strong> or buffers of rivers, canals, lakes, and nalas; strict clearances apply near <strong>HT power lines, railway tracks, airport funnel zones, and heritage sites</strong>.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-orange-200/90 p-5 shadow-soft searchable-card">
+          <span class="px-2.5 py-0.5 rounded bg-brand-600 text-white font-display font-bold text-xs">PreDCR Rule 06</span>
+          <h3 class="font-display font-bold text-base text-slate-900 mt-2">Fire Safety, Green &amp; Energy Codes</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+            Mandatory <strong>Fire NOC for buildings &ge;18m</strong>; mandatory <strong>Rainwater Harvesting pits</strong>, <strong>solar rooftop/water heating provisions</strong>, <strong>10% organized green open space</strong> (larger schemes), and <strong>CCTV</strong> at entry/exit points.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: Complete Topic & Subtopic Index -->
+    <section id="section-7" class="scroll-mt-24 searchable-section" data-keywords="complete topic subtopic index outline reference map hierarchy">
+      <div class="bg-white rounded-2xl border border-orange-200 shadow-soft overflow-hidden">
+        <div class="p-5 sm:p-6 bg-gradient-to-r from-brand-50 via-white to-orange-50 border-b border-orange-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-start sm:items-center gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-brand-100 text-brand-600 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h10M4 18h10" />
+              </svg>
+            </div>
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-brand-700">Section 07 • Quick Reference Map</span>
+              <h2 class="font-display text-lg sm:text-xl font-extrabold text-slate-900">Complete Hierarchical Topic &amp; Subtopic Index</h2>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 no-print">
+            <button type="button" id="expand-all-tree" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-orange-200 text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition cursor-pointer">Expand All</button>
+            <button type="button" id="collapse-all-tree" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white border border-orange-200 text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition cursor-pointer">Collapse All</button>
+          </div>
+        </div>
+
+        <div id="taxonomy-grid" class="p-5 sm:p-6 grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-orange-200/80 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div class="flex items-center gap-2.5">
+        <div class="w-7 h-7 rounded-lg bg-brand-600 text-white flex items-center justify-center font-display font-bold">AP</div>
+        <span class="font-semibold text-slate-700">APDPMS Complete Reference Guide — Andhra Pradesh Building Permissions</span>
+      </div>
+      <p class="text-center sm:text-right">
+        Consult a registered Licensed Technical Personnel (LTP) under your Municipal Corporation / APCRDA / DTCP for plot-specific setback &amp; zoning compliance.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Interactive JavaScript -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Mobile Navigation Toggle
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const navLinksWrapper = document.getElementById('nav-links-wrapper');
+      if (mobileMenuBtn && navLinksWrapper) {
+        mobileMenuBtn.addEventListener('click', () => {
+          navLinksWrapper.classList.toggle('hidden');
+          navLinksWrapper.classList.toggle('flex');
+        });
+      }
+
+      // 2. Interactive Flowchart Step Inspector
+      const flowData = {
+        p1_1: {
+          badge: 'PHASE 1 • STAGE 1 (5 SUB-STEPS)',
+          title: 'Stage 1: Proposal — Jurisdiction, GIS Coordinates & Team',
+          summary: 'Establishes the Urban Local Body (Municipal Corporation/Municipality/UDA), case type (New Building Permission), GIS plot coordinates, DIGIPIN, administrative hierarchy (District → Mandal → Village → Locality), External Development Details (EDC), and links your licensed Architect, Structural Engineer, and Surveyor.',
+          bullets: [
+            '1.1 Proposal Details & 1.2 Land Parcel GIS / DIGIPIN mapping.',
+            '1.3 EDC captures municipal water, drainage, road & power availability.',
+            '1.4 Links Project Team & 1.5 locks Project Summary before Stage 2.'
+          ]
+        },
+        p1_2: {
+          badge: 'PHASE 1 • STAGE 2',
+          title: 'Stage 2: Application — Owner KYC, Revenue & Building Parameters',
+          summary: 'Captures applicant/owner Aadhaar & PAN details, ownership type, Survey/TSLR/Door numbers, Layout Approval (LP No.) or LRS proceedings number, document vs. physical plot area, abutting road width, floor count, built-up area, and proposed height.',
+          bullets: [
+            'Plot area & proposed height entered here determine Category A, B, or C routing.',
+            'Physical ground measurements must align with Sale Deed & TSLR/Adangal.',
+            'Defines occupancy type (Residential, Commercial, Mixed-Use, etc.).'
+          ]
+        },
+        p1_3: {
+          badge: 'PHASE 1 • STAGE 3',
+          title: 'Stage 3: Plans — Automated PreDCR AutoCAD (.dwg) Scrutiny',
+          summary: 'The LTP uploads architectural drawings prepared using strict PreDCR layers and color codes. The automated rule engine checks front/rear/side setbacks, permissible height, road width compliance, ground coverage, and parking ratios against G.O.Ms.No.119.',
+          bullets: [
+            'Generates an instant Pass/Fail PreDCR Scrutiny Compliance Report.',
+            'If any CAD layer or setback rule fails, revise the .dwg file and re-upload.',
+            'Ensures error-free technical compliance before municipal officer review.'
+          ]
+        },
+        p1_4: {
+          badge: 'PHASE 1 • STAGE 4',
+          title: 'Stage 4: Mortgage & External NOCs (Conditional)',
+          summary: 'Applies based on building height, plot size, and proximity to protected zones. Handles mandatory 10% built-up area mortgage registration (typically for buildings >10m height) and triggers external department NOCs.',
+          bullets: [
+            '10% Built-up Area Mortgage Deed registered in favor of the Urban Local Body.',
+            'Triggers Fire NOC (18m+), Airport Authority (AAI), Irrigation, or Revenue NOCs.',
+            'Exempt for small residential plots under Category A instant registration.'
+          ]
+        },
+        p1_5: {
+          badge: 'PHASE 1 • STAGE 5',
+          title: 'Stage 5: Documents — Digitized Legal & Technical PDFs',
+          summary: 'Collects all supporting ownership deeds, Link Documents, latest 13–30 year Encumbrance Certificate (EC), TSLR/Adangal, LP/LRS copy, VLT/Property Tax receipt, notarized affidavits, and Structural Stability Certificate.',
+          bullets: [
+            'All documents must be clear, legible PDF scans matching application data.',
+            'Structural Stability Certificate required for G+2 and multi-storied projects.',
+            'Notarized owner & LTP affidavits confirm title authenticity and rule compliance.'
+          ]
+        },
+        p1_6: {
+          badge: 'PHASE 1 • STAGE 6',
+          title: 'Stage 6: Review & Pay — Initial Scrutiny Fee & Submission',
+          summary: 'Displays a consolidated preview of all inputs, PreDCR reports, and PDFs. Upon paying initial scrutiny fees online via net banking, card, or UPI, the file exits Draft status and enters the municipal queue.',
+          bullets: [
+            'Locks submitted data and generates an official APDPMS acknowledgment number.',
+            'Dispatches file automatically based on plot area and height rules.',
+            'Begins the 15–21 working day statutory processing clock.'
+          ]
+        },
+        p2_catA: {
+          badge: 'PHASE 2 • CATEGORY A (0 OFFICER LEVELS)',
+          title: 'Instant Registration / Self-Certification (Plots ≤ 100 sq.m & Height ≤ 7m)',
+          summary: 'For small residential plots up to 100 sq. meters (~120 sq. yards) building up to Ground + 1 Floor (height ≤ 7 meters) in an approved layout, APDPMS skips pre-approval officer queues and issues an immediate auto-approved permit upon ₹1–₹10 nominal fee payment.',
+          bullets: [
+            'Zero waiting time for physical site inspection prior to permit issuance.',
+            'Subject to random post-verification audit by municipal Town Planning staff.',
+            'Construction must strictly comply with submitted PreDCR setbacks and height.'
+          ]
+        },
+        p2_catBC: {
+          badge: 'PHASE 2 • CATEGORY B & C (3–5 OFFICER LEVELS)',
+          title: 'Standard & High-Rise Municipal Scrutiny Queue',
+          summary: 'For plots above 100 sq.m or multi-storied buildings, APDPMS locks the submission and routes it to Level 1 (TPBO / Ward Secretariat) for mandatory physical site inspection and document verification.',
+          bullets: [
+            'Category B (>100 sq.m up to 15m/18m): TPBO → TPS/ACP → City Planner.',
+            'Category C (≥18m / Commercial / Group Housing): Escalates to Commissioner.',
+            'Standard SLA: 15–21 working days (up to 30 days with external NOCs).'
+          ]
+        },
+        p2_noc: {
+          badge: 'PHASE 2 • PARALLEL EXTERNAL WORKFLOW',
+          title: 'Concurrent External Department NOC Clearances',
+          summary: 'Runs in parallel alongside internal municipal scrutiny so external clearances from Fire Services, Airport Authority of India (AAI), Irrigation, Revenue, or Railways do not sequentially stall the file.',
+          bullets: [
+            'Fire NOC mandatory for buildings 18m+ and specified assembly/institutional uses.',
+            'AAI height NOC required within airport funnel zones; Irrigation near canals/nalas.',
+            'Departmental objections pause final sanction until compliance is uploaded.'
+          ]
+        },
+        p3_l1: {
+          badge: 'PHASE 3 • LEVEL 1 SCRUTINY',
+          title: 'Level 1: Town Planning Building Overseer (TPBO / Ward Secretariat)',
+          summary: 'The jurisdictional field officer conducts a physical site visit to verify plot measurements, abutting road width, surrounding structures, and ensure no prior unauthorized construction or encroachment on roads/nalas.',
+          bullets: [
+            'Cross-checks Sale Deed, Link Docs, EC, TSLR/Adangal & LP/LRS against entered data.',
+            'Uploads clean field inspection report to escalate file to Level 2 (TPS/ACP).',
+            'Raises online Shortfall Letter if documents are missing or measurements mismatch.'
+          ]
+        },
+        p3_l2: {
+          badge: 'PHASE 3 • LEVEL 2 SCRUTINY',
+          title: 'Level 2: Town Planning Supervisor (TPS) / Assistant City Planner (ACP)',
+          summary: 'Audits the TPBO’s physical inspection report alongside the automated PreDCR technical compliance sheet, Master Plan land-use zoning, external NOCs, and 10% Mortgage Deed registration.',
+          bullets: [
+            'Verifies setbacks, permissible height, coverage, and parking calculations.',
+            'Recommends approval to Level 3 (City Planner) or returns for clarification.',
+            'Ensures full Master Plan zoning compatibility.'
+          ]
+        },
+        p3_l3: {
+          badge: 'PHASE 3 • LEVEL 3 AUTHORITY',
+          title: 'Level 3: City Planner (CP)',
+          summary: 'Head of the Municipal Town Planning Wing conducts the final technical review, approves the calculation of remaining statutory fees, and grants final approval for standard non-high-rise buildings (Category B).',
+          bullets: [
+            'Triggers final payment demand (Development, Betterment, Impact, Cess, RWH).',
+            'Final Approving Authority for non-high-rise buildings up to 15m/18m.',
+            'Forwards high-rise (18m+) & mega commercial projects to Level 4 (Commissioner).'
+          ]
+        },
+        p3_l4: {
+          badge: 'PHASE 3 • LEVEL 4 AUTHORITY',
+          title: 'Level 4: Municipal Commissioner',
+          summary: 'Administrative Head of the Municipal Corporation serves as the final sanctioning authority for Category C projects (buildings 18m and above, group housing, and major commercial complexes).',
+          bullets: [
+            'Reviews City Planner technical recommendations and external NOC clearances.',
+            'Grants final administrative sanction triggering balance fee demand notice.',
+            'Completes the 4 to 5 level high-rise approval hierarchy.'
+          ]
+        },
+        p3_fee: {
+          badge: 'PHASE 3 • STATUTORY FEE DEMAND',
+          title: 'Final Fee Intimation & Balance Online Payment',
+          summary: 'Once technical and administrative approvals are complete, APDPMS issues a Demand Notice for remaining statutory charges (Development Charges, Betterment Fees, Impact Fees, Labour Cess, and Green/RWH deposits).',
+          bullets: [
+            'Applicant pays balance fees online via net banking, card, or UPI.',
+            'Instant payment gateway confirmation updates status to Approved.',
+            'Unlocks Stage 7 (Letter) immediately upon settlement.'
+          ]
+        },
+        p3_s7: {
+          badge: 'PHASE 3 • STAGE 7 (APPROVED)',
+          title: 'Stage 7: Letter — Sanctioned Plan & Post-Permit Obligations',
+          summary: 'Download the digitally signed Building Permit Order and QR-verified Sanctioned Building Plan from Stage 7 (Letter). Before breaking ground, file a Commencement Notice on APDPMS and display permit details at the site.',
+          bullets: [
+            'Enables bank loan disbursements and permanent power/water connections.',
+            'File Commencement Notice before starting work and display site permit board.',
+            'Apply for 10% Mortgage Release & Occupancy Certificate (OC) upon completion.'
+          ]
+        },
+        p3_shortfall: {
+          badge: 'EXCEPTION WORKFLOW • SHORTFALL LETTER LOOP',
+          title: 'Shortfall Letter Loop & Exact-Level Queue Resumption',
+          summary: 'If an officer at Level 1 (TPBO), Level 2 (TPS/ACP), or Level 3 (City Planner) spots a missing document, measurement mismatch, or CAD layer error, forward scrutiny pauses and returns to the LTP login with a Shortfall Letter.',
+          bullets: [
+            'LTP resolves remarks and uploads revised .dwg or PDFs within 7–15 days.',
+            'Application does NOT restart from Level 1—it re-enters at the exact paused level.',
+            'Unanswered shortfalls beyond 30–60 days result in Auto-Closure.'
+          ]
+        }
+      };
+
+      const flowNodes = document.querySelectorAll('.flow-node');
+      const flowDetailPanel = document.getElementById('flow-detail-panel');
+
+      function renderFlowDetail(key) {
+        const info = flowData[key];
+        if (!info || !flowDetailPanel) return;
+
+        flowNodes.forEach(node => {
+          if (node.dataset.flow === key) {
+            node.classList.add('ring-2', 'ring-brand-500', 'border-brand-500');
+          } else {
+            node.classList.remove('ring-2', 'ring-brand-500', 'border-brand-500');
+          }
+        });
+
+        flowDetailPanel.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 mb-3 border-b border-orange-100">
+            <span class="inline-block px-3 py-1 rounded-full bg-brand-100 text-brand-800 text-xs font-bold tracking-wide">${info.badge}</span>
+            <span class="text-xs font-semibold text-slate-400">APDPMS Interactive Node Inspector</span>
+          </div>
+          <h4 class="font-display font-bold text-lg sm:text-xl text-slate-900 mb-2">${info.title}</h4>
+          <p class="text-sm text-slate-600 leading-relaxed mb-4">${info.summary}</p>
+          <ul class="grid sm:grid-cols-3 gap-3">
+            ${info.bullets.map(b => `
+              <li class="p-3 rounded-xl bg-orange-50/60 border border-orange-100 text-xs text-slate-700 leading-relaxed flex items-start gap-2">
+                <span class="text-brand-600 font-bold mt-0.5">✓</span>
+                <span>${b}</span>
+              </li>
+            `).join('')}
+          </ul>
+        `;
+      }
+
+      flowNodes.forEach(node => {
+        node.addEventListener('click', () => renderFlowDetail(node.dataset.flow));
+      });
+      renderFlowDetail('p1_1');
+
+      // 3. Stage Filter Tabs (Section 2)
+      const stageTabs = document.querySelectorAll('.stage-tab');
+      const stageCards = document.querySelectorAll('.stage-card');
+
+      stageTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const target = tab.dataset.stageFilter;
+          stageTabs.forEach(t => {
+            t.classList.remove('bg-brand-600', 'text-white', 'shadow-sm');
+            t.classList.add('bg-orange-50', 'text-slate-700', 'border', 'border-orange-200');
+          });
+          tab.classList.add('bg-brand-600', 'text-white', 'shadow-sm');
+          tab.classList.remove('bg-orange-50', 'text-slate-700', 'border', 'border-orange-200');
+
+          stageCards.forEach(card => {
+            if (target === 'all' || card.dataset.stage === target) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // 4. Document Readiness Checklist & Category Filter (Stage 5)
+      const docTabs = document.querySelectorAll('.doc-tab');
+      const docGroups = document.querySelectorAll('.doc-category-group');
+      const docCheckboxes = document.querySelectorAll('.doc-checkbox');
+      const docCheckedCount = document.getElementById('doc-checked-count');
+      const docProgressBar = document.getElementById('doc-progress-bar');
+      const resetDocsBtn = document.getElementById('reset-docs-btn');
+
+      function updateDocProgress() {
+        const total = docCheckboxes.length;
+        const checked = Array.from(docCheckboxes).filter(cb => cb.checked).length;
+        if (docCheckedCount) docCheckedCount.textContent = checked;
+        if (docProgressBar) {
+          const pct = total > 0 ? Math.round((checked / total) * 100) : 0;
+          docProgressBar.style.width = `${pct}%`;
+        }
+        docCheckboxes.forEach(cb => {
+          const item = cb.closest('.doc-item');
+          if (!item) return;
+          if (cb.checked) {
+            item.classList.add('bg-emerald-50/70', 'border-emerald-300');
+            item.classList.remove('bg-white', 'border-orange-100', 'border-brand-100');
+          } else {
+            item.classList.remove('bg-emerald-50/70', 'border-emerald-300');
+            item.classList.add('bg-white');
+          }
+        });
+      }
+
+      docCheckboxes.forEach(cb => cb.addEventListener('change', updateDocProgress));
+      if (resetDocsBtn) {
+        resetDocsBtn.addEventListener('click', () => {
+          docCheckboxes.forEach(cb => { cb.checked = false; });
+          updateDocProgress();
+        });
+      }
+
+      docTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const selectedCat = tab.dataset.docCat;
+          docTabs.forEach(t => {
+            t.classList.remove('bg-brand-600', 'text-white', 'shadow-sm');
+            t.classList.add('bg-orange-50', 'text-slate-700', 'border', 'border-orange-200');
+          });
+          tab.classList.add('bg-brand-600', 'text-white', 'shadow-sm');
+          tab.classList.remove('bg-orange-50', 'text-slate-700', 'border', 'border-orange-200');
+
+          docGroups.forEach(group => {
+            if (selectedCat === 'all' || group.dataset.group === selectedCat) {
+              group.classList.remove('hidden');
+            } else {
+              group.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // 5. Non-Approval Outcomes Filter (Section 5)
+      const outcomeTabs = document.querySelectorAll('.outcome-tab');
+      const outcomeCards = document.querySelectorAll('.outcome-card');
+
+      outcomeTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const cat = tab.dataset.outcomeCat;
+          outcomeTabs.forEach(t => {
+            t.classList.remove('bg-brand-600', 'text-white', 'shadow-sm');
+            t.classList.add('bg-orange-50', 'text-slate-700', 'border', 'border-orange-200');
+          });
+          tab.classList.add('bg-brand-600', 'text-white', 'shadow-sm');
+          tab.classList.remove('bg-orange-50', 'text-slate-700', 'border', 'border-orange-200');
+
+          outcomeCards.forEach(card => {
+            if (cat === 'all' || card.dataset.outcomeType === cat) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // 6. Building Classifications Tab Switcher (Section 6)
+      const classTabBtns = document.querySelectorAll('.class-tab-btn');
+      const panelOccupancy = document.getElementById('class-panel-occupancy');
+      const panelHeight = document.getElementById('class-panel-height');
+
+      classTabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.classTab;
+          classTabBtns.forEach(b => {
+            b.classList.remove('bg-brand-600', 'text-white', 'shadow-sm');
+            b.classList.add('bg-orange-50', 'text-slate-700', 'border', 'border-orange-200');
+          });
+          btn.classList.add('bg-brand-600', 'text-white', 'shadow-sm');
+          btn.classList.remove('bg-orange-50', 'text-slate-700', 'border', 'border-orange-200');
+
+          if (mode === 'occupancy') {
+            panelOccupancy.classList.remove('hidden');
+            panelHeight.classList.add('hidden');
+          } else if (mode === 'height') {
+            panelOccupancy.classList.add('hidden');
+            panelHeight.classList.remove('hidden');
+          } else {
+            panelOccupancy.classList.remove('hidden');
+            panelHeight.classList.remove('hidden');
+          }
+        });
+      });
+
+      // 7. Complete Topic & Subtopic Index Renderer (Section 7)
+      const taxonomyData = [
+        {
+          id: 'section-1',
+          num: '01',
+          title: 'Why Building Permissions Are Mandatory',
+          subtopics: [
+            '1.1 Structural & Fire Safety (Soil, Foundation, Exits)',
+            '1.2 Legal Ownership & Anti-Demolition Protection',
+            '1.3 Permanent Utility Connections (APSPDCL/Water & OC)',
+            '1.4 Financial & Resale Value (Home Loans & Clean Title)',
+            '1.5 Planned Urban Infrastructure & Master Plan Zoning',
+            '1.6 Light, Ventilation & Mandatory Setbacks'
+          ]
+        },
+        {
+          id: 'section-2',
+          num: '02',
+          title: 'Complete 7-Stage APDPMS Walkthrough',
+          subtopics: [
+            'Stage 1: Proposal (ULB, GIS, DIGIPIN, EDC, Team, Summary)',
+            'Stage 2: Application (Owner KYC, Survey/TSLR, LP/LRS, Specs)',
+            'Stage 3: Plans (PreDCR .dwg Upload & Rule Scrutiny)',
+            'Stage 4: Mortgage & NOC (10% Mortgage >10m & External NOCs)',
+            'Stage 5: Documents (11-Item Legal, Tax & Technical PDFs)',
+            'Stage 6 & 7: Review & Pay → Sanctioned Letter, Commencement & OC'
+          ]
+        },
+        {
+          id: 'section-3',
+          num: '03',
+          title: 'Scrutiny Hierarchy & Building Categories',
+          subtopics: [
+            'Category A: Instant Registration (≤100 sq.m, ≤7m/G+1, ₹1–₹10)',
+            'Category B: Non-High-Rise up to 15m/18m (3–4 Officer Levels)',
+            'Category C: High-Rise ≥18m & Commercial (4–5 Officer Levels)',
+            'Statutory SLA: 15–21 Working Days (30 Days with External NOCs)'
+          ]
+        },
+        {
+          id: 'section-4',
+          num: '04',
+          title: 'People & Roles Involved (Governance)',
+          subtopics: [
+            'LTP Tiers: Licensed Surveyor, Architect/Civil Engg & Structural Engg',
+            'External NOC Agencies: Fire, AAI, Irrigation, Revenue, Railways',
+            'Level 1 TPBO (Field Visit) & Level 2 TPS / ACP (Technical Audit)',
+            'Level 3 City Planner (CP) & Level 4 Municipal Commissioner'
+          ]
+        },
+        {
+          id: 'section-5',
+          num: '05',
+          title: '7 Non-Approval & Intermediate Outcomes',
+          subtopics: [
+            '1. Shortfall Raised (7–15 Days Reply; Resumes at Exact Level)',
+            '2. Payment Pending / Demand Notice Issued (Statutory Fees)',
+            '3. NOC Pending / External Department Objection',
+            '4. Site Inspection Hold (Encroachment / Narrow Road / Pre-Build)',
+            '5–7. Application Rejected, Auto-Closed (30–60 Days) & Withdrawn'
+          ]
+        },
+        {
+          id: 'section-6',
+          num: '06',
+          title: 'Building Classifications & 6 PreDCR Rules',
+          subtopics: [
+            '9 Occupancy Classes (Residential to Hazardous) & 3 Height Tiers',
+            'Road Width (9m–24m+), Building Height & Setback Rules',
+            'Parking (20%–30%+, Stilt/Cellar), FTL Buffers & Fire/Green/CCTV'
+          ]
+        }
+      ];
+
+      const taxonomyGrid = document.getElementById('taxonomy-grid');
+      if (taxonomyGrid) {
+        taxonomyGrid.innerHTML = taxonomyData.map(topic => `
+          <details class="taxonomy-card group rounded-xl border border-orange-200/90 bg-orange-50/30 p-4 open:bg-white open:shadow-sm transition" open>
+            <summary class="flex items-center justify-between cursor-pointer list-none font-display font-bold text-sm text-slate-900">
+              <span class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-brand-600 text-white text-xs">${topic.num}</span>
+                <a href="#${topic.id}" class="hover:text-brand-600 transition">${topic.title}</a>
+              </span>
+              <span class="text-brand-600 text-xs font-bold group-open:rotate-180 transition-transform">▼</span>
+            </summary>
+            <ul class="mt-3 pt-2.5 border-t border-orange-200/70 space-y-1.5 text-xs text-slate-600">
+              ${topic.subtopics.map(sub => `
+                <li class="flex items-start gap-2">
+                  <span class="text-brand-500 font-bold">•</span>
+                  <span>${sub}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </details>
+        `).join('');
+      }
+
+      const expandAllBtn = document.getElementById('expand-all-tree');
+      const collapseAllBtn = document.getElementById('collapse-all-tree');
+      if (expandAllBtn) {
+        expandAllBtn.addEventListener('click', () => {
+          document.querySelectorAll('.taxonomy-card').forEach(d => d.open = true);
+        });
+      }
+      if (collapseAllBtn) {
+        collapseAllBtn.addEventListener('click', () => {
+          document.querySelectorAll('.taxonomy-card').forEach(d => d.open = false);
+        });
+      }
+
+      // 8. Global Live Search Filter
+      const searchInput = document.getElementById('global-search');
+      const clearSearchBtn = document.getElementById('clear-search');
+      const searchBanner = document.getElementById('search-banner');
+      const searchStatusText = document.getElementById('search-status-text');
+      const resetSearchBtn = document.getElementById('reset-search-btn');
+      const searchableSections = document.querySelectorAll('.searchable-section');
+
+      function performSearch(query) {
+        const term = query.trim().toLowerCase();
+        if (!term) {
+          clearSearchBtn.classList.add('hidden');
+          searchBanner.classList.add('hidden');
+          searchableSections.forEach(sec => sec.classList.remove('hidden'));
+          return;
+        }
+
+        clearSearchBtn.classList.remove('hidden');
+        let matchedCount = 0;
+
+        searchableSections.forEach(sec => {
+          const textContent = (sec.textContent + ' ' + (sec.dataset.keywords || '')).toLowerCase();
+          if (textContent.includes(term)) {
+            sec.classList.remove('hidden');
+            matchedCount++;
+          } else {
+            sec.classList.add('hidden');
+          }
+        });
+
+        searchBanner.classList.remove('hidden');
+        searchStatusText.textContent = matchedCount > 0
+          ? `Found ${matchedCount} matching section(s) for "${query}"`
+          : `No sections matched "${query}"`;
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => performSearch(e.target.value));
+      }
+      if (clearSearchBtn) {
+        clearSearchBtn.addEventListener('click', () => {
+          searchInput.value = '';
+          performSearch('');
+        });
+      }
+      if (resetSearchBtn) {
+        resetSearchBtn.addEventListener('click', () => {
+          searchInput.value = '';
+          performSearch('');
+        });
+      }
+    });
+  </script>
+</body>
+</html>
